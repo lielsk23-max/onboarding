@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>עוזר קליטה</title>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>עוזר קליטה</title>
 <meta name="claude:search" content="אפליקציית שאלות ותשובות לעובדים חדשים, בחמש שפות: עברית, ערבית, אנגלית, רוסית וצרפתית. יש בה צ'אט עם דובי, רובוט בדמות דוב ירוק חמוד, רשימת שאלות נפוצות לפי נושא, תקציר על היום הראשון, פרטי קשר של משאבי אנוש ותקשוב ואישור קריאה של נוהל למניעת הטרדה מינית. עיצוב בגווני תכלת. מזכיר צ'אטבוט או מרכז מידע לעובדים.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap">
@@ -57,6 +56,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -217,24 +217,23 @@
     border-radius: 12px;
     padding: 10px 12px;
   }
-  .step::before {
-    content: counter(step);
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 700;
-    text-align: center;
-    line-height: 28px;
+  .step .num {
+    flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--accent-soft); color: var(--accent); font: inherit; font-weight: 700; line-height: 32px; padding: 0;
+    transition: transform .12s;
   }
+  .step .num:hover { background: var(--accent); color: var(--accent-ink); transform: scale(1.08); }
+  .step .num:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .step-pop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.35); }
+  .step-pop .card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); max-width: 340px; width: 100%; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .step-pop .badge { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-align: center; line-height: 34px; }
+  .step-pop h4 { margin: 0; font-size: 18px; font-family: var(--font-display); }
+  .step-pop p { margin: 0; line-height: 1.6; }
+  .step-pop button.stepclose { align-self: flex-end; border: 0; border-radius: 10px; padding: 8px 18px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
   .step .body { min-width: 0; }
   .step b { display: block; }
   .step p { color: var(--muted); font-size: 15px; }
-  .step.key { background: var(--accent-soft); border-color: var(--accent); }
-  .step.key p { color: var(--ink); }
-  .step.key::before { background: var(--accent); color: var(--accent-ink); }
+  .step { align-items: center; }
   .faq-title { font-family: var(--font-display); font-size: 22px; margin: 30px 0 0; }
   .faq-title + .chips { margin-top: 12px; }
 
@@ -252,6 +251,15 @@
   .policy h2 { font-family: var(--font-display); font-size: 18px; margin: 0; }
   .policy p { margin: 0; font-size: 15px; }
   .policy ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+  .policy .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .policy .rule { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-width: 0; }
+  .policy .rule h3 { margin: 0 0 4px; font-size: 16px; }
+  .policy .rule ul { margin: 0; padding-inline-start: 20px; }
+  .policy .rule.no { border-inline-start: 4px solid var(--err); }
+  .policy .rule.no h3 { color: var(--err); }
+  .policy .rule.yes { border-inline-start: 4px solid var(--accent); }
+  .policy .rule.yes h3 { color: var(--accent); }
+  .policy .policy-note { font-size: 14px; color: var(--muted); margin: 0; }
   .policy .ack { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
   .policy .ack label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; }
   .policy .ack input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
@@ -604,11 +612,72 @@
   html[dir="ltr"] .field input { text-align: left; }
   html[dir="ltr"] .crow .val.ltr { text-align: left; }
   html[dir="ltr"] .launcher, html[dir="ltr"] .panel { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* ---------- שכבת חיוניות ---------- */
+  :root { --c1: #0b79b8; --c2: #2a9fd6; --c3: #4a78d8; --c4: #1aa6a6; --c5: #8fd3f0; }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(420px 320px at 8% 6%, rgba(42, 159, 214, .16), transparent 70%),
+      radial-gradient(460px 360px at 96% 14%, rgba(143, 211, 240, .28), transparent 70%),
+      radial-gradient(520px 420px at 80% 96%, rgba(74, 120, 216, .12), transparent 70%),
+      radial-gradient(420px 340px at 4% 88%, rgba(26, 166, 166, .12), transparent 70%);
+  }
+  h1 {
+    background: linear-gradient(100deg, var(--accent) 0%, var(--c3) 45%, var(--c2) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    padding-bottom: .1em;
+  }
+  .chip { font-weight: 500; border-width: 1.5px; transition: transform .15s, box-shadow .15s, background .15s; }
+  .chip:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 6px 14px rgba(11, 60, 90, .15); }
+  .chip:nth-child(6n+1) { border-color: var(--c1); } .chip:nth-child(6n+2) { border-color: var(--c2); }
+  .chip:nth-child(6n+3) { border-color: var(--c3); } .chip:nth-child(6n+4) { border-color: var(--c4); }
+  .chip:nth-child(6n+5) { border-color: var(--c5); } .chip:nth-child(6n) { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: linear-gradient(100deg, var(--accent), var(--c3)); border-color: transparent; box-shadow: 0 6px 16px rgba(74, 120, 216, .30); }
+  details { border-inline-start: 5px solid var(--c1); border-radius: 14px; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  details:nth-child(4n+2) { border-inline-start-color: var(--c2); }
+  details:nth-child(4n+3) { border-inline-start-color: var(--c3); }
+  details:nth-child(4n) { border-inline-start-color: var(--c4); }
+  details:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11, 60, 90, .12); }
+  details[open] { box-shadow: 0 10px 22px rgba(11, 60, 90, .14); }
+  summary::after { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; }
+  details[open] summary::after { background: linear-gradient(135deg, var(--c3), var(--accent)); }
+  .about, .policy, .ask { border-radius: 18px; box-shadow: 0 8px 22px rgba(11, 60, 90, .10); }
+  .about { border-top: 5px solid var(--c1); }
+  .policy { border-top: 5px solid var(--c2); }
+  .ask { border-top: 5px solid var(--c3); }
+  .about h3 { color: var(--c3); }
+  .step .num { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; box-shadow: 0 4px 10px rgba(42, 159, 214, .30); }
+  .step:nth-child(2) .num { background: linear-gradient(135deg, var(--c2), var(--c3)); }
+  .step:nth-child(3) .num { background: linear-gradient(135deg, var(--c3), var(--accent)); }
+  .step:nth-child(4) .num { background: linear-gradient(135deg, var(--c4), var(--accent)); }
+  .step .num:hover { background: var(--c5); color: #06304a; }
+  .step { transition: transform .15s, border-color .15s; }
+  .step:hover { transform: translateX(-3px); border-color: var(--c2); }
+  html[dir="ltr"] .step:hover { transform: translateX(3px); }
+  .ask .send, .login .go { background: linear-gradient(100deg, var(--accent), var(--c3)); color: #fff; box-shadow: 0 6px 16px rgba(74, 120, 216, .30); transition: transform .15s, box-shadow .15s; }
+  .ask .send:hover, .login .go:hover { transform: translateY(-2px) scale(1.03); }
+  .launcher { background: linear-gradient(100deg, var(--c4), var(--accent)); color: #fff; }
+  .card { border-radius: 16px; border-top: 4px solid var(--c4); }
+  .contacts .card:nth-of-type(2), .contacts .card:last-child { border-top-color: var(--c3); }
+  @media (prefers-reduced-motion: no-preference) {
+    .wrap > header, .wrap > .chips, .wrap > section, .wrap > .list, .wrap > .ask { animation: liveIn .5s ease-out both; }
+    .wrap > .chips { animation-delay: .08s; } .wrap > .about { animation-delay: .14s; }
+    .wrap > .policy { animation-delay: .2s; } .wrap > .list { animation-delay: .26s; }
+    @keyframes liveIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .launcher { animation: bob 2.6s ease-in-out infinite; }
+    .launcher:hover { animation-play-state: paused; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .launcher .face { animation: wiggle 5s ease-in-out infinite; transform-origin: 50% 80%; }
+    @keyframes wiggle { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-10deg); } 96% { transform: rotate(10deg); } }
+    h1 { background-size: 200% 100%; animation: shine 7s ease-in-out infinite alternate; }
+    @keyframes shine { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+    details[open] .answer { animation: liveIn .25s ease-out; }
+  }
 </style>
 
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="bear" viewBox="0 0 64 64">
     <line x1="32" y1="12" x2="32" y2="6" stroke="#2f9e57" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="32" cy="5" r="3.2" fill="#ffcf4a"/>
@@ -642,6 +711,8 @@
     <ellipse cx="42" cy="44" rx="10" ry="8" fill="#fff4fa" stroke="#d9a3c4" stroke-width="1.2"/>
     <circle cx="38" cy="33" r="2.6" fill="#3a1a30"/>
     <circle cx="38.9" cy="32.1" r=".9" fill="#ffffff"/>
+    <circle cx="27.5" cy="33" r="2.6" fill="#3a1a30"/>
+    <circle cx="28.4" cy="32.1" r=".9" fill="#ffffff"/>
     <circle cx="29" cy="42" r="3.4" fill="#ff9fb0" opacity=".55"/>
     <circle cx="46" cy="44" r="1.1" fill="#3a1a30"/>
     <path d="M41 49 q3 2.5 6 0" fill="none" stroke="#3a1a30" stroke-width="1.3" stroke-linecap="round"/>
@@ -683,6 +754,11 @@
   <section class="policy" aria-labelledby="policyTitle">
     <h2 id="policyTitle" data-i18n="policyTitle"></h2>
     <p data-i18n="policyP"></p>
+    <div class="rules">
+      <div class="rule no"><h3 data-i18n="policyNoT"></h3><ul><li data-i18n="policyNo1"></li><li data-i18n="policyNo2"></li><li data-i18n="policyNo3"></li><li data-i18n="policyNo4"></li><li data-i18n="policyNo5"></li></ul></div>
+      <div class="rule yes"><h3 data-i18n="policyYesT"></h3><ul><li data-i18n="policyYes1"></li><li data-i18n="policyYes2"></li><li data-i18n="policyYes3"></li></ul></div>
+    </div>
+    <p class="policy-note" data-i18n="policyNote"></p>
     <ul>
       <li data-i18n="policyL1"></li>
       <li data-i18n="policyL2"></li>
@@ -712,7 +788,7 @@
     <div class="cards" id="contacts"></div>
   </section>
 
-  <div class="praise-wrap" id="praise" hidden>
+  <div class="praise-wrap" id="praise" hidden style="display:none">
     <div class="praise" role="dialog" aria-labelledby="praiseTitle" aria-describedby="praiseText">
       <svg class="sp s1" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="sp s2" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg>
@@ -727,7 +803,7 @@
     </div>
   </div>
 
-  <div class="thanks-wrap" id="thanks" hidden>
+  <div class="thanks-wrap" id="thanks" hidden style="display:none">
     <div class="thanks" role="dialog" aria-labelledby="thanksTitle" aria-describedby="thanksText">
       <svg class="sp s1" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="sp s2" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/></svg>
@@ -811,11 +887,23 @@
         noAnswer: `עדיין אין לי תשובה לזה. אפשר להעביר את השאלה למשאבי אנוש.`,
         passOn: `העבירו את השאלה`, thanksAsked: `תודה ששאלתם!`, related: `אולי גם זה יעניין אתכם:`,
         thanksTitle: `תודה על שאלתכם`,
-        thanksText: `השאלה הועברה למשאבי אנוש, ותשובה עליה תישלח אליכם במייל. בנוסף, ייבחן אם השאלה חשובה דיה כדי להוסיף אותה לאתר.`,
+        thanksText: `השאלה הועברה למשאבי אנוש, ותשובה עליה תישלח אליכם במייל. בנוסף, תיבחן השאלה, ובמידה שהיא נשאלת בתדירות גבוהה והמידע המבוקש חסר באתר, היא תתווסף אליו.`,
         thanksClose: `סגירה`,
         praiseTitle: `כל הכבוד!`, praiseText: `אישרתם את קריאת הנוהל למניעת הטרדה מינית.`, praiseOk: `תודה`,
         policyTitle: `מניעת הטרדה מינית`,
-        policyP: `החברה מחויבת לסביבת עבודה בטוחה ומכבדת. הטרדה מינית והתנכלות אסורות על פי חוק למניעת הטרדה מינית, התשנ"ח-1998, והן עלולות להוות עבירה פלילית ועוולה אזרחית.`,
+        policyNoT: `אסור`,
+        policyNo1: `הצעות או רמזים בעלי אופי מיני, בייחוד לאחר שהאדם סירב`,
+        policyNo2: `נגיעה, חיבוק או מגע פיזי שלא התבקשו`,
+        policyNo3: `הערות על הגוף, המראה או חיי המין, בדיחות מיניות והערות משפילות`,
+        policyNo4: `שליחת תמונות, סרטונים או הודעות בעלות אופי מיני, גם בצ'אט ובמייל`,
+        policyNo5: `איום או הבטחת הטבה (כגון קידום) בתמורה למשהו מיני`,
+        policyYesT: `מותר`,
+        policyYes1: `יחסי עבודה מכבדים ושיחה מקצועית נעימה`,
+        policyYes2: `מחמאה על העבודה עצמה`,
+        policyYes3: `לומר "לא" בבירור ולבקש שיפסיקו, ולפנות למשאבי אנוש גם כשלא בטוחים, בלי חשש מפגיעה`,
+        policyNote: `גם התנהגות שנעשתה בצחוק עלולה להיחשב הטרדה. בספק, נמנעים.`,
+        stepClose: `הבנתי`,
+        policyP: `החברה מחויבת לסביבת עבודה בטוחה ומכבדת. הטרדה מינית והתנכלות אסורות על פי חוק למניעת הטרדה מינית, והן עלולות להוות עבירה פלילית ועוולה אזרחית.`,
         policyL1: `חל איסור גם על התנכלות למי שהגיש תלונה בתום לב או סייע בבירורה.`,
         policyL2: `נוהל החברה בנושא, כולל אופן הגשת תלונה וטיפול בה, זמין לעיון אצל משאבי אנוש.`,
         policyL3: `לפניות ניתן לפנות למשאבי אנוש או לממונה על מניעת הטרדה מינית בחברה, גב' מיכל כהן, בטלפון 03-555-0100 שלוחה 215.`,
@@ -834,7 +922,7 @@
         stepsTitle: `כיצד מתנהל היום הראשון`,
         steps: [
           { t: `הגעה למשרדי החברה`, d: `ביום הראשון יש להגיע בשעה 9:30 לקבלה בקומה 2. יש להצטייד בתעודת זהות.` },
-          { t: `יצירת קשר עם משאבי אנוש`, key: true, d: `עם ההגעה יש ליצור קשר טלפוני עם איש משאבי אנוש שעמו התנהל הקשר במהלך תהליך הקליטה לחברה. הוא יגיע לאסוף אתכם מהקבלה.` },
+          { t: `יצירת קשר עם משאבי אנוש`, d: `עם ההגעה יש ליצור קשר טלפוני עם איש משאבי אנוש שעמו התנהל הקשר במהלך תהליך הקליטה לחברה. הוא יגיע לאסוף אתכם מהקבלה.` },
           { t: `סיור בחברה`, d: `איש משאבי אנוש יערוך עבורכם סיור במשרדים ויציג בפניכם את הצוותים ואת מתקני החברה.` },
           { t: `קבלת כרטיס עובד`, d: `בתום הסיור תקבלו את כרטיס העובד. לאחר מכן תיפגשו עם מנהל הצוות ועם החונך שלכם.` }
         ]
@@ -888,11 +976,23 @@
         noAnswer: `ليس لدي إجابة عن هذا بعد. يمكنني تحويل السؤال إلى قسم الموارد البشرية.`,
         passOn: `حوّلوا السؤال`, thanksAsked: `شكرًا على سؤالكم!`, related: `قد يهمكم أيضًا:`,
         thanksTitle: `شكرًا على سؤالكم`,
-        thanksText: `تم تحويل السؤال إلى قسم الموارد البشرية، وسيصلكم الرد عليه بالبريد الإلكتروني. إضافة إلى ذلك، سيُبحث ما إذا كان السؤال مهمًا بما يكفي لإضافته إلى الموقع.`,
+        thanksText: `تم تحويل السؤال إلى قسم الموارد البشرية، وسيصلكم الرد عليه بالبريد الإلكتروني. إضافة إلى ذلك، سيتم فحص السؤال، وإذا كان يتكرر طرحه بكثرة وكانت المعلومة المطلوبة غير موجودة في الموقع، فستُضاف إليه.`,
         thanksClose: `إغلاق`,
         praiseTitle: `أحسنتم!`, praiseText: `لقد أكدتم قراءة سياسة منع التحرش الجنسي.`, praiseOk: `شكرًا`,
         policyTitle: `منع التحرش الجنسي`,
-        policyP: `تلتزم الشركة بتوفير بيئة عمل آمنة ومحترمة. يُحظر التحرش الجنسي والانتقام وفقًا لقانون منع التحرش الجنسي لسنة 1998، وقد يشكّلان جريمة جنائية وضررًا مدنيًا.`,
+        policyNoT: `ممنوع`,
+        policyNo1: `عروض أو تلميحات ذات طابع جنسي، خصوصًا بعد الرفض`,
+        policyNo2: `لمس أو عناق أو اتصال جسدي غير مرغوب فيه`,
+        policyNo3: `تعليقات على الجسد أو المظهر أو الحياة الجنسية، ونكات جنسية وعبارات مهينة`,
+        policyNo4: `إرسال صور أو مقاطع فيديو أو رسائل ذات طابع جنسي، بما في ذلك الدردشة والبريد الإلكتروني`,
+        policyNo5: `التهديد أو الوعد بمنفعة (مثل ترقية) مقابل شيء جنسي`,
+        policyYesT: `مسموح`,
+        policyYes1: `علاقات عمل محترمة وحديث مهني لطيف`,
+        policyYes2: `مجاملة تخص العمل نفسه`,
+        policyYes3: `قول «لا» بوضوح وطلب التوقف، والتوجه إلى الموارد البشرية حتى عند عدم التأكد، دون خوف من الأذى`,
+        policyNote: `حتى السلوك الذي يتم على سبيل المزاح قد يُعدّ تحرشًا. وعند الشك، نمتنع.`,
+        stepClose: `فهمت`,
+        policyP: `تلتزم الشركة بتوفير بيئة عمل آمنة ومحترمة. يُحظر التحرش الجنسي والانتقام وفقًا لقانون منع التحرش الجنسي، وقد يشكّلان جريمة جنائية وضررًا مدنيًا.`,
         policyL1: `كما يُحظر الانتقام ممن قدّم شكوى بحسن نية أو ساعد في التحقيق فيها.`,
         policyL2: `إجراءات الشركة في هذا الموضوع، بما في ذلك طريقة تقديم الشكوى ومعالجتها، متاحة للاطلاع لدى قسم الموارد البشرية.`,
         policyL3: `يمكن التوجه إلى قسم الموارد البشرية أو إلى المسؤولة عن منع التحرش الجنسي في الشركة، السيدة ميخال كوهين، على الهاتف 03-555-0100 تحويلة 215.`,
@@ -911,7 +1011,7 @@
         stepsTitle: `كيف يسير اليوم الأول`,
         steps: [
           { t: `الوصول إلى مكاتب الشركة`, d: `في اليوم الأول يرجى الحضور في الساعة 9:30 إلى الاستقبال في الطابق الثاني، مع إحضار بطاقة الهوية.` },
-          { t: `التواصل مع الموارد البشرية`, key: true, d: `عند الوصول يرجى الاتصال هاتفيًا بموظف الموارد البشرية الذي تواصلتم معه خلال عملية الاستقبال في الشركة. سيأتي لاصطحابكم من الاستقبال.` },
+          { t: `التواصل مع الموارد البشرية`, d: `عند الوصول يرجى الاتصال هاتفيًا بموظف الموارد البشرية الذي تواصلتم معه خلال عملية الاستقبال في الشركة. سيأتي لاصطحابكم من الاستقبال.` },
           { t: `جولة في الشركة`, d: `سيقوم موظف الموارد البشرية بجولة معكم في المكاتب ويعرّفكم على الفرق ومرافق الشركة.` },
           { t: `استلام بطاقة الموظف`, d: `في نهاية الجولة ستتسلمون بطاقة الموظف. بعد ذلك ستلتقون بمدير الفريق وبالمرشد المرافق لكم.` }
         ]
@@ -965,11 +1065,23 @@
         noAnswer: `I don't have an answer for that yet. I can pass the question on to Human Resources.`,
         passOn: `Pass the question on`, thanksAsked: `Thank you for asking!`, related: `You may also be interested in:`,
         thanksTitle: `Thank you for your question`,
-        thanksText: `The question has been passed to Human Resources, and an answer will be sent to you by email. In addition, we will consider whether the question is important enough to add to the site.`,
+        thanksText: `The question has been passed to Human Resources, and an answer will be sent to you by email. In addition, the question will be reviewed, and if it is asked frequently and the requested information is missing from the site, it will be added.`,
         thanksClose: `Close`,
         praiseTitle: `Well done!`, praiseText: `You have confirmed that you read the sexual harassment prevention policy.`, praiseOk: `Thanks`,
         policyTitle: `Prevention of sexual harassment`,
-        policyP: `The company is committed to a safe and respectful workplace. Sexual harassment and retaliation are prohibited under the Prevention of Sexual Harassment Law, 5758-1998, and may constitute a criminal offense and a civil wrong.`,
+        policyNoT: `Not allowed`,
+        policyNo1: `Sexual proposals or hints, especially after the person has refused`,
+        policyNo2: `Unwanted touching, hugging or physical contact`,
+        policyNo3: `Comments about someone's body, appearance or sex life, sexual jokes and degrading remarks`,
+        policyNo4: `Sending sexual pictures, videos or messages, including by chat or email`,
+        policyNo5: `Threatening, or promising a benefit such as a promotion, in exchange for something sexual`,
+        policyYesT: `Allowed`,
+        policyYes1: `Respectful working relationships and pleasant professional conversation`,
+        policyYes2: `A compliment about the work itself`,
+        policyYes3: `Saying "no" clearly and asking for it to stop, and turning to HR even when unsure, without fear of harm`,
+        policyNote: `Even behavior meant as a joke can count as harassment. When in doubt, don't.`,
+        stepClose: `Got it`,
+        policyP: `The company is committed to a safe and respectful workplace. Sexual harassment and retaliation are prohibited under the Prevention of Sexual Harassment Law and may constitute a criminal offense and a civil wrong.`,
         policyL1: `Retaliation against anyone who filed a complaint in good faith or helped investigate it is also prohibited.`,
         policyL2: `The company's policy on this subject, including how to file a complaint and how it is handled, is available for review at Human Resources.`,
         policyL3: `You may contact Human Resources or the company's officer for the prevention of sexual harassment, Ms. Michal Cohen, at 03-555-0100 ext. 215.`,
@@ -988,7 +1100,7 @@
         stepsTitle: `How the first day works`,
         steps: [
           { t: `Arriving at the company offices`, d: `On your first day, please arrive at 9:30 at the reception on floor 2. Bring your ID card.` },
-          { t: `Contacting Human Resources`, key: true, d: `Upon arrival, please call the Human Resources representative you were in contact with during the onboarding process. They will come to meet you at reception.` },
+          { t: `Contacting Human Resources`, d: `Upon arrival, please call the Human Resources representative you were in contact with during the onboarding process. They will come to meet you at reception.` },
           { t: `Company tour`, d: `The Human Resources representative will give you a tour of the offices and introduce you to the teams and the company facilities.` },
           { t: `Receiving an employee card`, d: `At the end of the tour you will receive your employee card. Afterwards you will meet your team manager and your mentor.` }
         ]
@@ -1022,7 +1134,7 @@
       ui: {
         docTitle: `Помощник по адаптации`,
         imgAlt: `Маленькая собака с неуверенным взглядом`,
-        title: `Новые сотрудники? Не волнуйтесь, мы с вами!`,
+        title: `Недавно в компании? Не волнуйтесь, мы поможем!`,
         loginSub: `Нажмите «Продолжить», чтобы войти.`,
         loginBtn: `Продолжить`,
         logout: `Выйти`,
@@ -1031,7 +1143,7 @@
         statusAll: `Вопросов: {n}`, statusCat: `Вопросов в теме «{cat}»: {n}`,
         catLabel: `Тема: {cat}`, empty: `В этой теме пока нет вопросов.`,
         askTitle: `Не нашли ответ?`, askP: `Напишите свой вопрос, и мы передадим его в отдел кадров.`,
-        askLabel: `Ваш вопрос`, askPh: `Чего здесь не хватает?`, askBtn: `Сохранить вопрос`,
+        askLabel: `Ваш вопрос`, askPh: `Чего здесь не хватает?`, askBtn: `Отправить вопрос`,
         contactsTitle: `Проблема или вопрос? Мы рядом`,
         contactsSub: `Контактные данные здесь приведены для примера. Их нужно заменить настоящими данными организации.`,
         lblPhone: `Телефон`, lblMail: `Почта`, lblLoc: `Место`, lblHours: `Часы`,
@@ -1042,12 +1154,24 @@
         noAnswer: `Пока у меня нет ответа на этот вопрос. Я могу передать его в отдел кадров.`,
         passOn: `Передать вопрос`, thanksAsked: `Спасибо за вопрос!`, related: `Возможно, вас также заинтересует:`,
         thanksTitle: `Спасибо за ваш вопрос`,
-        thanksText: `Вопрос передан в отдел кадров, ответ придёт вам по электронной почте. Кроме того, будет рассмотрено, достаточно ли важен этот вопрос, чтобы добавить его на сайт.`,
+        thanksText: `Вопрос передан в отдел кадров, ответ придёт вам по электронной почте. Кроме того, вопрос будет рассмотрен, и если он задаётся часто, а нужная информация на сайте отсутствует, она будет добавлена.`,
         thanksClose: `Закрыть`,
         praiseTitle: `Молодцы!`, praiseText: `Вы подтвердили, что ознакомились с правилами по предотвращению сексуальных домогательств.`, praiseOk: `Спасибо`,
         policyTitle: `Предотвращение сексуальных домогательств`,
-        policyP: `Компания стремится обеспечить безопасную и уважительную рабочую среду. Сексуальные домогательства и преследование запрещены Законом о предотвращении сексуальных домогательств (5758-1998) и могут быть уголовным преступлением и гражданским правонарушением.`,
-        policyL1: `Также запрещено преследование тех, кто добросовестно подал жалобу или помогал в её рассмотрении.`,
+        policyNoT: `Запрещено`,
+        policyNo1: `Предложения или намёки сексуального характера, особенно после отказа`,
+        policyNo2: `Нежелательные прикосновения, объятия или физический контакт`,
+        policyNo3: `Замечания о теле, внешности или интимной жизни, сексуальные шутки и унизительные высказывания`,
+        policyNo4: `Отправка сексуальных фото, видео или сообщений, в том числе в чате и по почте`,
+        policyNo5: `Угрозы или обещание выгоды (например, повышения) в обмен на что-то сексуальное`,
+        policyYesT: `Разрешено`,
+        policyYes1: `Уважительные рабочие отношения и приятное деловое общение`,
+        policyYes2: `Комплимент по поводу самой работы`,
+        policyYes3: `Чётко сказать «нет» и попросить прекратить, а также обратиться в HR, даже если не уверены, не опасаясь последствий`,
+        policyNote: `Даже поведение «в шутку» может считаться домогательством. Если сомневаетесь, воздержитесь.`,
+        stepClose: `Понятно`,
+        policyP: `Компания стремится обеспечить безопасную и уважительную рабочую среду. Сексуальные домогательства и притеснение запрещены Законом о предотвращении сексуальных домогательств и могут быть уголовным преступлением и гражданским правонарушением.`,
+        policyL1: `Также запрещено притеснение тех, кто добросовестно подал жалобу или помогал в её рассмотрении.`,
         policyL2: `С правилами компании по этому вопросу, включая порядок подачи и рассмотрения жалоб, можно ознакомиться в отделе кадров.`,
         policyL3: `Можно обратиться в отдел кадров или к уполномоченному по предотвращению сексуальных домогательств в компании, г-же Михаль Коэн, по телефону 03-555-0100, доб. 215.`,
         policyL4: `Также можно обратиться во внешние инстанции: полицию Израиля (телефон 100) и Комиссию по равным возможностям в сфере труда.`,
@@ -1065,7 +1189,7 @@
         stepsTitle: `Как проходит первый день`,
         steps: [
           { t: `Приход в офис компании`, d: `В первый день приходите к 9:30 на ресепшен на 2-м этаже. Возьмите с собой удостоверение личности.` },
-          { t: `Связь с отделом кадров`, key: true, d: `По прибытии позвоните сотруднику отдела кадров, с которым вы общались при оформлении в компанию. Он встретит вас на ресепшен.` },
+          { t: `Связь с отделом кадров`, d: `По прибытии позвоните сотруднику отдела кадров, с которым вы общались при оформлении в компанию. Он встретит вас на ресепшене.` },
           { t: `Экскурсия по компании`, d: `Сотрудник отдела кадров проведёт для вас экскурсию по офисам и познакомит с командами и помещениями компании.` },
           { t: `Получение пропуска сотрудника`, d: `По окончании экскурсии вы получите пропуск (карту) сотрудника. Затем вы встретитесь с руководителем команды и вашим наставником.` }
         ]
@@ -1078,17 +1202,17 @@
         [`Что взять с собой в первый день?`, `Удостоверение личности, реквизиты банковского счёта (для формы 101 и зарплаты) и копию подтверждения об управлении счётом. Профессиональное оборудование выдают на месте.`, `документы форма 101 банк удостоверение паспорт взять`],
         [`Что такое форма 101 и когда её заполняют?`, `Форма 101 — это декларация, которую каждый сотрудник заполняет при приёме на работу и в начале каждого налогового года. По ней работодатель рассчитывает налог, удерживаемый из зарплаты, включая налоговые баллы. Форму заполняют в первый день с помощью отдела кадров, поэтому возьмите удостоверение личности.`, `форма 101 налог подоходный баллы декларация удержание`],
         [`Как проходит первая неделя?`, `Воскресенье: знакомство, получение оборудования и доступов. С понедельника по среду: встречи с командой и ключевыми специалистами. Четверг: итоговая беседа за неделю с руководителем и постановка целей на первые 30 дней.`, `первая неделя план адаптация цели расписание`],
-        [`Сколько дней отпуска мне положено?`, `В первый год накапливается 12 дней отпуска в год, пропорционально доле ставки. С третьего года можно дойти до 16 дней. Остаток указан в расчётном листке и в системе учёта посещаемости.`, `отпуск выходные дни остаток накопление`],
+        [`Сколько дней отпуска мне положено?`, `В первый год начисляется 12 дней отпуска, пропорционально размеру ставки. С третьего года отпуск увеличивается до 16 дней. Остаток указан в расчётном листке и в системе учёта посещаемости.`, `отпуск выходные дни остаток накопление`],
         [`Как оформить отпуск?`, `Подайте заявку в системе учёта посещаемости не позднее чем за неделю, и руководитель её утвердит. Отпуск более пяти дней подряд лучше согласовать за месяц.`, `заявка отпуск согласование система посещаемости`],
         [`Что делать, если я заболел?`, `Сообщите руководителю до 9:00 утра сообщением или по телефону. Со второго дня нужна справка от врача, которую нужно загрузить в систему учёта посещаемости.`, `болезнь больничный справка врач отсутствие заболел`],
         [`Когда выплачивается зарплата?`, `Зарплата выплачивается 9 числа за предыдущий месяц. Если эта дата приходится на выходной, её выплачивают в предыдущий рабочий день. Расчётный листок приходит на личную почту.`, `зарплата оплата расчётный листок выплата дата`],
         [`Какие у меня льготы?`, `Дотация на питание до 50 шекелей в день, фонд повышения квалификации через полгода, дополнительная медицинская страховка и годовой бюджет на обучение. Подробности — в брошюре о льготах.`, `льготы фонд страховка пенсия обучение питание дотация`],
-        [`Как подать заявку на возмещение расходов?`, `Сфотографируйте чек и загрузите его в систему расходов до конца месяца. Возмещение выплачивается вместе со следующей зарплатой. Расход свыше 500 шекелей требует предварительного согласования.`, `возмещение расходы чек проезд карта кредитная`],
+        [`Как подать заявку на возмещение расходов?`, `Сфотографируйте чек и загрузите его в систему учёта расходов до конца месяца. Возмещение выплачивается вместе со следующей зарплатой. Расходы свыше 500 шекелей требуют предварительного согласования.`, `возмещение расходы чек проезд карта кредитная`],
         [`Когда я получу компьютер и что нужно настроить?`, `Компьютер ждёт вас в первый день. ИТ-отдел поможет войти в систему, настроить двухэтапную проверку и почту. Процесс занимает около часа.`, `компьютер ноутбук оборудование вход пароль проверка почта`],
         [`Можно ли работать из дома?`, `Да. После первого месяца обучения можно работать из дома до двух дней в неделю по согласованию с руководителем. Нужно защищённое соединение (VPN), которое настраивается вместе с ИТ-отделом.`, `работа дом удалённо гибрид vpn`],
         [`Каков рабочий график?`, `С воскресенья по четверг, с 9:00 до 18:00, включая получасовой обеденный перерыв. Есть гибкость до часа при приходе и уходе, если отрабатывается дневная норма.`, `рабочие часы график гибкий приход уход`],
-        [`Как сообщить о проблеме с безопасностью или неподобающем поведении?`, `Можно обратиться к руководителю, в отдел кадров или на конфиденциальную горячую линию организации. Каждое обращение рассматривается, а преследование тех, кто обратился добросовестно, запрещено.`, `безопасность домогательства сообщить жалоба конфиденциальная`],
-        [`Кто за что отвечает? К кому обращаться по каждому вопросу?`, `Зарплата и льготы: отдел кадров. Оборудование и ИТ: ИТ-отдел. Отпуска и учёт посещаемости: руководитель команды. Профессиональные вопросы: ваш наставник. Если неясно, к кому обратиться, спросите Дови или наставника.`, `ответственный кто обращаться контакты отдел кадров наставник`],
+        [`Как сообщить о проблеме с безопасностью или неподобающем поведении?`, `Можно обратиться к руководителю, в отдел кадров или на конфиденциальную горячую линию организации. Каждое обращение рассматривается, а притеснение тех, кто обратился добросовестно, запрещено.`, `безопасность домогательства сообщить жалоба конфиденциальная`],
+        [`Кто за что отвечает? К кому обращаться по каждому вопросу?`, `Зарплата и льготы: отдел кадров. Оборудование и ИТ: ИТ-отдел. Отпуска и учёт посещаемости: руководитель. Профессиональные вопросы: ваш наставник. Если неясно, к кому обратиться, спросите Дови или наставника.`, `ответственный кто обращаться контакты отдел кадров наставник`],
         [`Кто такой наставник и что он делает?`, `Наставник — опытный сотрудник команды, который сопровождает вас в первые месяцы: отвечает на вопросы, знакомит с командой и объясняет, как всё делается на практике. Вы встречаетесь раз в неделю.`, `наставник куратор помощник коллега`],
         [`Где можно поесть?`, `Есть дотация на питание до 50 шекелей в день, а на каждом этаже есть небольшая кухня. На 1-м этаже также есть балкон.`, `еда обед питание дотация кухня`]
       ]
@@ -1119,11 +1243,23 @@
         noAnswer: `Je n'ai pas encore de réponse à cette question. Je peux la transmettre aux Ressources humaines.`,
         passOn: `Transmettre la question`, thanksAsked: `Merci pour votre question !`, related: `Cela pourrait aussi vous intéresser :`,
         thanksTitle: `Merci pour votre question`,
-        thanksText: `La question a été transmise aux Ressources humaines, et la réponse vous sera envoyée par e-mail. Nous examinerons également si elle est assez importante pour être ajoutée au site.`,
+        thanksText: `La question a été transmise aux Ressources humaines, et la réponse vous sera envoyée par e-mail. Par ailleurs, la question sera examinée et, si elle est posée fréquemment et que l'information demandée est absente du site, elle y sera ajoutée.`,
         thanksClose: `Fermer`,
         praiseTitle: `Bravo !`, praiseText: `Vous avez confirmé avoir lu la politique de prévention du harcèlement sexuel.`, praiseOk: `Merci`,
         policyTitle: `Prévention du harcèlement sexuel`,
-        policyP: `L'entreprise s'engage à offrir un environnement de travail sûr et respectueux. Le harcèlement sexuel et les représailles sont interdits par la loi israélienne de 1998 sur la prévention du harcèlement sexuel et peuvent constituer une infraction pénale et un délit civil.`,
+        policyNoT: `Interdit`,
+        policyNo1: `Propositions ou allusions à caractère sexuel, surtout après un refus`,
+        policyNo2: `Contacts physiques, câlins ou attouchements non désirés`,
+        policyNo3: `Remarques sur le corps, l'apparence ou la vie sexuelle, blagues sexuelles et propos dégradants`,
+        policyNo4: `Envoi d'images, de vidéos ou de messages à caractère sexuel, y compris par chat ou e-mail`,
+        policyNo5: `Menaces ou promesse d'un avantage (comme une promotion) en échange de faveurs sexuelles`,
+        policyYesT: `Autorisé`,
+        policyYes1: `Des relations de travail respectueuses et des échanges professionnels agréables`,
+        policyYes2: `Un compliment sur le travail lui-même`,
+        policyYes3: `Dire clairement « non » et demander l'arrêt, et s'adresser aux RH même en cas de doute, sans craindre de représailles`,
+        policyNote: `Même un comportement « pour rire » peut être du harcèlement. Dans le doute, on s'abstient.`,
+        stepClose: `Compris`,
+        policyP: `L'entreprise s'engage à offrir un environnement de travail sûr et respectueux. Le harcèlement sexuel et les représailles sont interdits par la loi israélienne sur la prévention du harcèlement sexuel et peuvent constituer une infraction pénale et un délit civil.`,
         policyL1: `Les représailles contre toute personne ayant déposé une plainte de bonne foi ou aidé à son instruction sont également interdites.`,
         policyL2: `La procédure de l'entreprise en la matière, y compris la manière de déposer une plainte et son traitement, peut être consultée auprès des Ressources humaines.`,
         policyL3: `Vous pouvez contacter les Ressources humaines ou la responsable de la prévention du harcèlement sexuel dans l'entreprise, Mme Michal Cohen, au 03-555-0100, poste 215.`,
@@ -1142,7 +1278,7 @@
         stepsTitle: `Le déroulement du premier jour`,
         steps: [
           { t: `Arrivée dans les locaux de l'entreprise`, d: `Le premier jour, présentez-vous à 9 h 30 à l'accueil, au 2e étage. Munissez-vous de votre pièce d'identité.` },
-          { t: `Contacter les Ressources humaines`, key: true, d: `À votre arrivée, appelez la personne des Ressources humaines avec qui vous avez été en contact pendant le processus d'intégration. Elle viendra vous chercher à l'accueil.` },
+          { t: `Contacter les Ressources humaines`, d: `À votre arrivée, appelez la personne des Ressources humaines avec qui vous avez été en contact pendant le processus d'intégration. Elle viendra vous chercher à l'accueil.` },
           { t: `Visite de l'entreprise`, d: `La personne des Ressources humaines vous fera visiter les bureaux et vous présentera les équipes et les installations de l'entreprise.` },
           { t: `Remise de la carte d'employé`, d: `À la fin de la visite, vous recevrez votre carte d'employé. Vous rencontrerez ensuite votre responsable d'équipe et votre tuteur.` }
         ]
@@ -1273,8 +1409,7 @@
     var saved = null;
     try { saved = localStorage.getItem("onboarding-lang"); } catch (e) {}
     if (saved && I18N[saved]) return saved;
-    var nav = String(navigator.language || "").slice(0, 2).toLowerCase();
-    return I18N[nav] ? nav : "he";
+    return "he";
   }
 
   /* ---------- שאלות נפוצות ---------- */
@@ -1451,10 +1586,11 @@
 
   /* ---------- חלונות קופצים ---------- */
   function showThanks() {
+    $("thanks").style.display = "";
     $("thanks").hidden = false;
     $("thanksOk").focus();
   }
-  function hideThanks() { $("thanks").hidden = true; }
+  function hideThanks() { $("thanks").hidden = true; $("thanks").style.display = "none"; }
 
   var praiseTimer = null;
   function showPraise() {
@@ -1512,6 +1648,27 @@
     box.appendChild(btn);
   }
 
+  function showStep(n, st) {
+    var old = document.getElementById("stepPop");
+    if (old) old.remove();
+    var ov = document.createElement("div");
+    ov.id = "stepPop"; ov.className = "step-pop";
+    var c = document.createElement("div");
+    c.className = "card"; c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true");
+    var bd = document.createElement("div"); bd.className = "badge"; bd.textContent = String(n);
+    var h = document.createElement("h4"); h.textContent = st.t;
+    var p = document.createElement("p"); p.textContent = st.d;
+    var cl = document.createElement("button"); cl.type = "button"; cl.className = "stepclose"; cl.textContent = t("stepClose");
+    function end() { ov.remove(); document.removeEventListener("keydown", esc); }
+    function esc(e) { if (e.key === "Escape") end(); }
+    cl.addEventListener("click", end);
+    ov.addEventListener("click", function (e) { if (e.target === ov) end(); });
+    document.addEventListener("keydown", esc);
+    c.appendChild(bd); c.appendChild(h); c.appendChild(p); c.appendChild(cl);
+    ov.appendChild(c); document.body.appendChild(ov);
+    cl.focus();
+  }
+
   /* ---------- תקציר ויום ראשון ---------- */
   function renderAbout() {
     var a = D().about;
@@ -1531,9 +1688,16 @@
     box.appendChild(h3);
     var ol = document.createElement("ol");
     ol.className = "steps";
-    a.steps.forEach(function (s) {
+    a.steps.forEach(function (s, i) {
       var li = document.createElement("li");
-      li.className = "step" + (s.key ? " key" : "");
+      li.className = "step";
+      var num = document.createElement("button");
+      num.type = "button";
+      num.className = "num";
+      num.textContent = String(i + 1);
+      num.setAttribute("aria-label", (i + 1) + ". " + s.t);
+      num.addEventListener("click", function () { showStep(i + 1, s); });
+      li.appendChild(num);
       var body = document.createElement("div");
       body.className = "body";
       var b = document.createElement("b");
@@ -1679,6 +1843,4 @@
     if (saved && knownUser(saved)) enter(saved);
   })();
 </script>
-
-</body>
-</html>
+</body></html>
