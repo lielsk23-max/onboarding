@@ -333,6 +333,43 @@
     padding: 11px 18px;
     cursor: pointer;
   }
+  .login-card .go.hr-go { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); box-shadow: none; }
+  .login-card .go.hr-go:hover { background: var(--accent-soft); transform: none; }
+  .demo-banner { margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(255, 200, 61, .22); color: var(--ink); font-size: 14px; border: 1px dashed var(--warn); }
+  .hr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+  .hr-stat { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 12px 14px; }
+  .hr-stat b { display: block; font-family: var(--font-display); font-size: 26px; color: var(--accent); line-height: 1.2; }
+  .hr-stat span { font-size: 13px; color: var(--muted); }
+  .hr-sec { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .hr-sec h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 19px; }
+  .tbl-wrap { overflow-x: auto; }
+  .hr-tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 900px; }
+  .hr-app { max-width: 1040px; }
+  .hr-tbl td:last-child { min-width: 230px; }
+  .hr-tbl td:first-child { min-width: 190px; }
+  .hr-tbl th, .hr-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; }
+  .hr-tbl th { font-weight: 700; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .hr-tbl td.c, .hr-tbl th.c { text-align: center; }
+  .hr-tbl .ok { color: #1a8f4f; font-weight: 700; }
+  .hr-tbl .no { color: var(--muted); }
+  .hr-ck { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--muted); background: transparent; cursor: pointer; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; font-weight: 700; line-height: 1; transition: background .2s, border-color .2s, transform .2s; }
+  .hr-ck:hover { border-color: #1a8f4f; transform: scale(1.08); }
+  .hr-ck.on { background: #1a8f4f; border-color: #1a8f4f; }
+  .hr-tbl tr.leaving { opacity: 0; transition: opacity .35s; }
+  .hr-restore { margin: 10px 0 0; }
+  .forms-heb { margin: 6px 0 12px; font-weight: 700; color: var(--accent); font-size: 14px; }
+  .hr-restore-btn { font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--accent); cursor: pointer; }
+  .hr-tbl .mail { display: block; font-size: 12px; color: var(--muted); direction: ltr; text-align: start; }
+  .hr-tbl .tag { font-size: 11px; border-radius: 999px; padding: 1px 8px; background: var(--accent-soft); color: var(--accent); margin-inline-start: 6px; white-space: nowrap; }
+  .hr-bar { display: inline-block; width: 70px; height: 8px; border-radius: 999px; background: var(--accent-soft); vertical-align: middle; overflow: hidden; margin-inline-end: 6px; }
+  .hr-bar i { display: block; height: 100%; background: linear-gradient(100deg, var(--c4), var(--accent)); }
+  .hr-legend { margin: 10px 0 0; padding-inline-start: 22px; font-size: 13px; color: var(--muted); columns: 2 220px; }
+  .hr-form { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .hr-form b { font-family: var(--font-display); }
+  .hr-form dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 14px; }
+  .hr-form dt { color: var(--muted); } .hr-form dd { margin: 0; overflow-wrap: anywhere; }
+  .hr-empty { margin: 0; color: var(--muted); }
+  .hr-box { display: flex; flex-direction: column; gap: 10px; }
   .login-err { margin: 0; min-height: 1.5em; color: var(--err); font-size: 14px; text-align: center; }
 
   .contacts { margin-top: 36px; }
@@ -613,6 +650,56 @@
   html[dir="ltr"] .crow .val.ltr { text-align: left; }
   html[dir="ltr"] .launcher, html[dir="ltr"] .panel { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); }
 
+  .tasks { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c4); border-radius: 18px; box-shadow: 0 8px 22px rgba(11, 60, 90, .10); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .tasks h2 { font-family: var(--font-display); font-size: 20px; margin: 0; }
+  .tasks .tasks-sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .prog-bar { height: 12px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+  .prog-bar span { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(100deg, var(--c4), var(--accent)); transition: width .35s ease; }
+  .prog-text { margin: 6px 0 0; font-weight: 700; font-size: 15px; color: var(--accent); }
+  .tasks-me { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .tasklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .tasklist label { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: background .15s, border-color .15s; }
+  .tasklist label:hover { border-color: var(--accent); }
+  .tasklist input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); cursor: pointer; }
+  .tasklist input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tasklist li.done label { background: var(--accent-soft); }
+  .tasklist li.done span { text-decoration: line-through; color: var(--muted); }
+  .forms { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c3); border-radius: 18px; box-shadow: 0 8px 22px rgba(11, 60, 90, .10); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .forms h2 { font-family: var(--font-display); font-size: 20px; margin: 0; }
+  .forms .forms-sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .forms .forms-warn { margin: 0; color: var(--warn); font-size: 14px; font-weight: 500; }
+  .forms details { background: var(--bg); }
+  .forms summary { font-weight: 700; }
+  .fbody { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .fbody .fnote { margin: 0; color: var(--muted); font-size: 14px; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .ff { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ff label { font-size: 14px; font-weight: 500; }
+  .ff input, .ff select, .ff textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; padding: 9px 11px; min-width: 0; }
+  .ff input:focus, .ff select:focus, .ff textarea:focus { outline: none; border-color: var(--accent); }
+  .ff.bad input, .ff.bad select { border-color: var(--err); }
+  .fbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fbtns button { border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 10px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+  .fbtns button.main { background: var(--accent); color: var(--accent-ink); }
+  .fmsg { margin: 0; min-height: 1.5em; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .fmsg.err { color: var(--err); }
+  .fmsg.ok { color: #1a8f4f; background: rgba(26, 143, 79, .12); border: 1px solid #1a8f4f; border-radius: 10px; padding: 8px 12px; }
+  :root[data-theme="dark"] .fmsg.ok { color: #5fd592; border-color: #5fd592; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fmsg.ok { color: #5fd592; border-color: #5fd592; } }
+  .burger { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 0; cursor: pointer; transition: background .15s, border-color .15s; }
+  .burger span { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: var(--accent); }
+  .burger:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .drawer-wrap { position: fixed; inset: 0; z-index: 55; background: rgba(18, 40, 58, .45); display: flex; justify-content: flex-start; }
+  .drawer { width: min(440px, 100%); height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink); border-inline-end: 1px solid var(--line); box-shadow: var(--shadow); padding: 18px max(16px, env(safe-area-inset-left, 0px)) 28px max(16px, env(safe-area-inset-right, 0px)); padding-top: calc(18px + env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; gap: 10px; }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .drawer-head h2 { font-family: var(--font-display); font-size: 20px; margin: 0; }
+  .drawer-x { border: 0; background: var(--accent-soft); color: var(--accent); width: 36px; height: 36px; border-radius: 50%; font-size: 24px; line-height: 1; cursor: pointer; }
+  .drawer .forms-sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .drawer .forms-warn { margin: 0; color: var(--warn); font-size: 14px; font-weight: 500; }
+  .drawer details { background: var(--bg); }
+  .drawer summary { font-weight: 700; }
+  @media (prefers-reduced-motion: no-preference) { .drawer { animation: drawerIn .22s ease-out; } @keyframes drawerIn { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } } }
+  html[dir="ltr"] .drawer-wrap { justify-content: flex-end; }
   /* ---------- שכבת חיוניות ---------- */
   :root { --c1: #0b79b8; --c2: #2a9fd6; --c3: #4a78d8; --c4: #1aa6a6; --c5: #8fd3f0; }
   body::after {
@@ -730,7 +817,36 @@
     <h1 data-i18n="title"></h1>
     <p class="sub" data-i18n="loginSub"></p>
     <button class="go" type="submit" data-i18n="loginBtn"></button>
+    <button class="go hr-go" type="button" id="hrEnter" data-i18n="hrBtn"></button>
+    <div class="hr-box" id="hrBox" hidden>
+      <div class="field"><label for="hrUser" data-i18n="hrUser"></label><input id="hrUser" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+      <div class="field"><label for="hrPass" data-i18n="hrPass"></label><input id="hrPass" type="password" autocomplete="current-password"></div>
+      <button class="go" type="button" id="hrLogin" data-i18n="hrLogin"></button>
+    </div>
+    <p class="login-err" id="hrMsg" role="status" aria-live="polite"></p>
   </form>
+</div>
+
+<div class="wrap hr-app" id="hrApp" hidden>
+  <header>
+    <div class="toprow">
+      <div class="org"><div class="bsd">בס"ד</div><div class="org-name" id="hrOrg"></div></div>
+      <div class="tools"><button class="logout" id="hrLogout" type="button" data-i18n="logout"></button></div>
+    </div>
+    <h1 data-i18n="hrAppTitle"></h1>
+    <p class="demo-banner" data-i18n="hrDemo"></p>
+  </header>
+  <section class="hr-stats" id="hrStats" aria-label="summary"></section>
+  <section class="hr-sec" aria-labelledby="hrTblTitle">
+    <h2 id="hrTblTitle" data-i18n="hrTblTitle"></h2>
+    <div class="tbl-wrap"><table class="hr-tbl" id="hrTbl"></table></div>
+    <p class="hr-restore"><button type="button" class="hr-restore-btn" id="hrRestore" data-i18n="hrRestore" hidden></button></p>
+    <ol class="hr-legend" id="hrLegend"></ol>
+  </section>
+  <section class="hr-sec" aria-labelledby="hrFormsTitle">
+    <h2 id="hrFormsTitle" data-i18n="hrFormsTitle"></h2>
+    <div id="hrForms"></div>
+  </section>
 </div>
 
 <div class="wrap" id="app" hidden>
@@ -743,6 +859,7 @@
       <div class="tools">
         <select class="lang-select" aria-label="Language / שפה"></select>
         <button class="logout" id="logout" type="button" data-i18n="logout"></button>
+        <button class="burger" id="burger" type="button" aria-haspopup="dialog" data-i18n-aria="menuOpen"><span></span><span></span><span></span></button>
       </div>
     </div>
     <h1 data-i18n="title"></h1>
@@ -750,6 +867,21 @@
   </header>
 
   <section class="about" id="about" aria-labelledby="aboutTitle"></section>
+
+  <section class="tasks" id="tasks" aria-labelledby="tasksTitle">
+    <h2 id="tasksTitle" data-i18n="tasksTitle"></h2>
+    <p class="tasks-sub" data-i18n="tasksSub"></p>
+    <div class="prog">
+      <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progBar"><span id="progFill"></span></div>
+      <p class="prog-text" id="progText" aria-live="polite"></p>
+    </div>
+    <div class="tasks-me">
+      <div class="ff"><label for="meName" data-i18n="tasksName"></label><input id="meName" type="text" autocomplete="name"></div>
+      <div class="ff"><label for="meMail" data-i18n="tasksMail"></label><input id="meMail" type="email" autocomplete="email" dir="ltr"></div>
+    </div>
+    <p class="fmsg" id="syncMsg" role="status" aria-live="polite"></p>
+    <ul class="tasklist" id="taskList"></ul>
+  </section>
 
   <section class="policy" aria-labelledby="policyTitle">
     <h2 id="policyTitle" data-i18n="policyTitle"></h2>
@@ -787,6 +919,19 @@
     <p class="sub" data-i18n="contactsSub"></p>
     <div class="cards" id="contacts"></div>
   </section>
+
+  <div class="drawer-wrap" id="drawerWrap" hidden style="display:none">
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="formsTitle">
+      <div class="drawer-head">
+        <h2 id="formsTitle" data-i18n="formsTitle"></h2>
+        <button class="drawer-x" id="drawerClose" type="button" data-i18n-aria="menuClose">×</button>
+      </div>
+      <p class="forms-sub" data-i18n="formsSub"></p>
+      <p class="forms-warn" id="formsWarn"></p>
+      <p class="forms-heb" id="formsHeb" data-i18n="formsHeb"></p>
+      <div id="formsBox"></div>
+    </aside>
+  </div>
 
   <div class="praise-wrap" id="praise" hidden style="display:none">
     <div class="praise" role="dialog" aria-labelledby="praiseTitle" aria-describedby="praiseText">
@@ -868,8 +1013,27 @@
         docTitle: `עוזר קליטה`,
         imgAlt: `כלב קטן במבט מהוסס`,
         title: `עובדים חדשים? הסירו דאגה, אנחנו כן בשבילכם!`,
-        loginSub: `לחצו על "המשך" כדי להיכנס.`,
-        loginBtn: `המשך`,
+        loginSub: `בחרו כיצד להיכנס.`,
+        loginBtn: `כניסת עובד`,
+        hrBtn: `כניסת משאבי אנוש`,
+        hrUser: `שם משתמש`,
+        hrPass: `סיסמה`,
+        hrLogin: `כניסה`,
+        hrBad: `שם המשתמש או הסיסמה שגויים.`,
+        hrWait: `יותר מדי ניסיונות. נסו שוב בעוד חצי דקה.`,
+        hrOpened: `הטבלה של משאבי אנוש נפתחה בלשונית חדשה.`,
+        hrAppTitle: `משאבי אנוש: מעקב קליטה`,
+        hrDemo: `מצב הדגמה: העובדים שבטבלה הם דוגמאות, והפרטים שממלאים באתר נשמרים רק בדפדפן הזה ולכן רק הם מופיעים כאן.`,
+        hrTblTitle: `התקדמות העובדים`,
+        hrApprove: `אישור הפרטים והסרה מהרשימה`, hrRestore: `הצגת כל העובדים מחדש`, hrNoneLeft: `כל הפרטים אושרו. אין עובדים ברשימה.`,
+        hrFormsTitle: `טפסים שהועברו`,
+        hrColEmp: `עובד`, hrColProg: `התקדמות`, hrColMissing: `חסר`, hrColF101: `טופס 101`, hrColBank: `חשבון בנק`,
+        hrSampleTag: `דוגמה`, hrYouTag: `מהמכשיר הזה`,
+        hrStatEmp: `עובדים בקליטה`, hrStatAvg: `ממוצע התקדמות`, hrStatDone: `סיימו הכול`, hrStatNoForm: `חסר להם טופס`,
+        hrNoForms: `עדיין לא הועבר אף טופס מהדפדפן הזה.`,
+        hrAllDone: `הכול הושלם`,
+        formsSentDemo: `הועבר בהצלחה למשאבי אנוש (הדגמה: נשמר בדפדפן הזה)`,
+        hrNoLink: `הכניסה למשאבי אנוש עדיין לא מחוברת. כדי שהפרטים שהעובדים ממלאים יופיעו שם, צריך לחבר מקום שמור ומוגן (למשל טבלה של החברה).`,
         logout: `יציאה`,
         lead: `בחרו נושא ותראו את השאלות הנפוצות, או שאלו את דובי בצ'אט.`,
         faqTitle: `שאלות נפוצות`, chipsLabel: `סינון לפי נושא`, all: `הכול`,
@@ -903,6 +1067,64 @@
         policyYes3: `לומר "לא" בבירור ולבקש שיפסיקו, ולפנות למשאבי אנוש גם כשלא בטוחים, בלי חשש מפגיעה`,
         policyNote: `גם התנהגות שנעשתה בצחוק עלולה להיחשב הטרדה. בספק, נמנעים.`,
         stepClose: `הבנתי`,
+        tasksTitle: `המשימות שלי לשבוע הראשון`,
+        tasksSub: `סמנו כל משימה שהשלמתם. הסימון נשמר בדפדפן הזה.`,
+        tasksProgress: `הושלמו {n} מתוך {m} משימות`,
+        tasksDone: `כל המשימות הושלמו, כל הכבוד!`,
+        tasksName: `שם מלא (כדי שמשאבי אנוש יראו את ההתקדמות שלכם)`,
+        tasksMail: `אימייל`,
+        tasksSyncOk: `ההתקדמות עודכנה אצל משאבי אנוש`,
+        tasksSyncFail: `העדכון למשאבי אנוש נכשל. נסו שוב בהמשך.`,
+        tasksLocal: `ההתקדמות נשמרה (הדגמה: היא מופיעה במסך משאבי אנוש בדפדפן הזה).`,
+        tasksNeed: `כדי שמשאבי אנוש יראו את ההתקדמות, יש למלא שם מלא ואימייל.`,
+        formsTitle: `טפסי קליטה`,
+        formsSub: `ממלאים את הפרטים ולוחצים על "העברה למשאבי אנוש".`,
+        formsWarn: `המידע רגיש ומיועד למשאבי אנוש בלבד.`,
+        formsHeb: `את הפרטים עצמם יש למלא בעברית.`,
+        f101Title: `פרטים לטופס 101`,
+        f101Note: `זהו טופס פרטים לנוחות הקליטה. הוא לא מחליף את הטופס הרשמי של רשות המסים, ומשאבי אנוש יעבירו אליכם אותו לחתימה.`,
+        fBankTitle: `פרטי חשבון בנק`,
+        fBankNote: `לצורך הפקדת המשכורת. החשבון חייב להיות על שמכם.`,
+        flName: `שם מלא`,
+        flId: `מספר תעודת זהות`,
+        flBirth: `תאריך לידה`,
+        flAddr: `כתובת מגורים`,
+        flPhone: `טלפון נייד`,
+        flMarital: `מצב משפחתי`,
+        flKids: `מספר ילדים מתחת לגיל 18`,
+        flStart: `תאריך תחילת עבודה`,
+        flOther: `האם יש הכנסות נוספות?`,
+        flNote: `הערות`,
+        flBank: `שם הבנק`,
+        flBankNo: `מספר בנק`,
+        flBranch: `מספר סניף`,
+        flAcc: `מספר חשבון`,
+        optSingle: `רווק/ה`,
+        optMarried: `נשוי/אה`,
+        optDivorced: `גרוש/ה`,
+        optWidowed: `אלמן/ה`,
+        optSeparated: `פרוד/ה`,
+        optNo: `לא`,
+        optYes: `כן`,
+        formsSave: `הורדת הטופס כקובץ`,
+        formsCopy: `העתקת התוכן`,
+        formsClear: `ניקוי הטופס`,
+        formsCopied: `הועתק. אפשר להדביק במייל.`,
+        formsSend: `העברה למשאבי אנוש`,
+        formsSending: `מעביר...`,
+        formsSent: `הועבר בהצלחה למשאבי אנוש`,
+        formsFail: `ההעברה נכשלה. נסו שוב או פנו למשאבי אנוש.`,
+        formsNoLink: `ההעברה עדיין לא מחוברת למערכת של משאבי אנוש, ולכן לא נשלח כלום.`,
+        formsMissing: `יש למלא את כל שדות החובה לפני השמירה.`,
+        formsReq: `שדה חובה`,
+        menuOpen: `תפריט: טפסי קליטה`,
+        menuClose: `סגירת התפריט`,
+        task1: `טופס 101`,
+        task2: `פרטי חשבון בנק`,
+        task3: `הגדרת מחשב וגישה למערכות`,
+        task4: `פגישה עם המנהל הישיר והכרת הצוות`,
+        task5: `קבלת כרטיס עובד`,
+        task6: `ביצוע לומדות`,
         policyP: `החברה מחויבת לסביבת עבודה בטוחה ומכבדת. הטרדה מינית והתנכלות אסורות על פי חוק למניעת הטרדה מינית, והן עלולות להוות עבירה פלילית ועוולה אזרחית.`,
         policyL1: `חל איסור גם על התנכלות למי שהגיש תלונה בתום לב או סייע בבירורה.`,
         policyL2: `נוהל החברה בנושא, כולל אופן הגשת תלונה וטיפול בה, זמין לעיון אצל משאבי אנוש.`,
@@ -937,7 +1159,7 @@
         [`איך נראה השבוע הראשון?`, `יום ראשון: היכרות, קבלת ציוד והרשאות. יום שני עד רביעי: פגישות עם הצוות ועם בעלי תפקידים מרכזיים. יום חמישי: שיחת סיכום שבוע עם המנהל והגדרת יעדים ל-30 הימים הראשונים.`, `שבוע ראשון תוכנית קליטה יעדים`],
         [`כמה ימי חופשה מגיעים לי?`, `בשנה הראשונה צוברים 12 ימי חופשה בשנה, בהתאם לאחוז המשרה. מהשנה השלישית אפשר להגיע ל-16 ימים. היתרה מופיעה בתלוש ובמערכת הנוכחות.`, `חופשה חופש ימי חופשה יתרה צבירה`],
         [`איך מבקשים חופשה?`, `מגישים בקשה במערכת הנוכחות לפחות שבוע מראש, והמנהל מאשר. חופשה של יותר מחמישה ימים רצופים כדאי לתאם חודש מראש.`, `בקשה אישור חופשה מערכת נוכחות`],
-        [`מה עושים כשחולים?`, `מודיעים למנהל עד 9:00 בבוקר, בהודעה או בטלפון. מהיום השני צריך אישור מחלה מהרופא ולהעלות אותו למערכת הנוכחות.`, `מחלה חולה אישור רופא היעדרות`],
+        [`מה עושים כשחולים?`, `מודיעים למנהל עד 9:00 בבוקר, בהודעה או בטלפון. מהיום השני צריך אישור מחלה מהרופא ולהעלות אותו למערכת הנוכחות. יש 18 ימי מחלה בשנה, לפי צבירה של 1.5 ימים בחודש, וניתן לצבור בסך הכול עד 90 ימי מחלה.`, `מחלה חולה אישור רופא היעדרות ימים צבירה כמה`],
         [`מתי משולמת המשכורת?`, `המשכורת משולמת ב-9 לחודש עבור החודש הקודם. אם התאריך חל בסוף שבוע, היא משולמת ביום העבודה הקודם. התלוש נשלח למייל האישי.`, `משכורת שכר תלוש תשלום תאריך`],
         [`אילו הטבות יש לי?`, `סיבוס לארוחות עד 50 ש"ח ליום, קרן השתלמות אחרי ששה חודשים, ביטוח בריאות משלים ותקציב שנתי ללימודים. הפרטים המלאים נמצאים בחוברת ההטבות.`, `הטבות קרן השתלמות ביטוח פנסיה לימודים`],
         [`איך מגישים החזר הוצאות?`, `מצלמים את הקבלה ומעלים אותה במערכת ההוצאות עד סוף החודש. ההחזר נכנס עם המשכורת הבאה. הוצאה מעל 500 ש"ח דורשת אישור מראש.`, `החזר הוצאות קבלה נסיעות כרטיס אשראי`],
@@ -954,11 +1176,88 @@
     ar: {
       dir: "rtl", ext: "تحويلة",
       ui: {
+        loginSub: `اختاروا طريقة الدخول.`,
+        loginBtn: `دخول الموظف`,
+        hrBtn: `دخول الموارد البشرية`,
+        hrUser: `اسم المستخدم`,
+        hrPass: `كلمة المرور`,
+        hrLogin: `دخول`,
+        hrBad: `اسم المستخدم أو كلمة المرور غير صحيحة.`,
+        hrWait: `محاولات كثيرة. حاولوا مرة أخرى بعد نصف دقيقة.`,
+        hrOpened: `فُتح جدول الموارد البشرية في علامة تبويب جديدة.`,
+        hrAppTitle: `الموارد البشرية: متابعة الاستقبال`,
+        hrDemo: `وضع تجريبي: الموظفون في الجدول أمثلة، والبيانات التي تُملأ في الموقع تُحفظ في هذا المتصفح فقط، ولذلك تظهر هنا وحدها.`,
+        hrTblTitle: `تقدّم الموظفين`,
+        hrApprove: `تأكيد البيانات وإزالتها من القائمة`,
+        hrRestore: `عرض جميع الموظفين من جديد`,
+        hrNoneLeft: `تم تأكيد كل البيانات. لا يوجد موظفون في القائمة.`,
+        hrFormsTitle: `النماذج المحوّلة`,
+        hrColEmp: `الموظف`,
+        hrColProg: `التقدّم`,
+        hrColMissing: `الناقص`,
+        hrColF101: `نموذج 101`,
+        hrColBank: `حساب بنكي`,
+        hrSampleTag: `مثال`,
+        hrYouTag: `من هذا الجهاز`,
+        hrStatEmp: `موظفون في الاستقبال`,
+        hrStatAvg: `متوسط التقدّم`,
+        hrStatDone: `أنهوا كل شيء`,
+        hrStatNoForm: `ينقصهم نموذج`,
+        hrNoForms: `لم يُحوَّل أي نموذج من هذا المتصفح بعد.`,
+        hrAllDone: `اكتمل كل شيء`,
+        formsSentDemo: `تم التحويل بنجاح إلى الموارد البشرية (تجريبي: حُفظ في هذا المتصفح)`,
+        hrNoLink: `دخول الموارد البشرية غير مربوط بعد. لكي تظهر البيانات التي يملؤها الموظفون هناك، يجب ربط مكان حفظ محمي (مثل جدول خاص بالشركة).`,
+        tasksName: `الاسم الكامل (ليرى قسم الموارد البشرية تقدّمكم)`,
+        tasksMail: `البريد الإلكتروني`,
+        tasksSyncOk: `تم تحديث التقدّم لدى الموارد البشرية`,
+        tasksSyncFail: `فشل التحديث لدى الموارد البشرية. حاولوا مرة أخرى لاحقًا.`,
+        tasksLocal: `تم حفظ التقدّم (تجريبي: يظهر في شاشة الموارد البشرية في هذا المتصفح).`,
+        tasksNeed: `لكي يرى قسم الموارد البشرية تقدّمكم، املؤوا الاسم الكامل والبريد الإلكتروني.`,
+        formsTitle: `نماذج الاستقبال`,
+        formsSub: `املؤوا البيانات واضغطوا على «تحويل إلى الموارد البشرية».`,
+        formsWarn: `المعلومات حساسة وموجّهة إلى قسم الموارد البشرية فقط.`,
+        formsHeb: `يجب ملء البيانات نفسها باللغة العبرية.`,
+        f101Title: `بيانات نموذج 101`,
+        f101Note: `هذا نموذج بيانات لتسهيل الاستقبال. وهو لا يحل محل النموذج الرسمي لسلطة الضرائب، وسيرسله لكم قسم الموارد البشرية للتوقيع.`,
+        fBankTitle: `بيانات الحساب البنكي`,
+        fBankNote: `لإيداع الراتب. يجب أن يكون الحساب باسمكم.`,
+        flName: `الاسم الكامل`,
+        flId: `رقم الهوية`,
+        flBirth: `تاريخ الميلاد`,
+        flAddr: `عنوان السكن`,
+        flPhone: `الهاتف المحمول`,
+        flMarital: `الحالة الاجتماعية`,
+        flKids: `عدد الأطفال دون 18 عامًا`,
+        flStart: `تاريخ بدء العمل`,
+        flOther: `هل لديكم دخل إضافي؟`,
+        flNote: `ملاحظات`,
+        flBank: `اسم البنك`,
+        flBankNo: `رقم البنك`,
+        flBranch: `رقم الفرع`,
+        flAcc: `رقم الحساب`,
+        optSingle: `أعزب/عزباء`,
+        optMarried: `متزوج/ة`,
+        optDivorced: `مطلق/ة`,
+        optWidowed: `أرمل/ة`,
+        optSeparated: `منفصل/ة`,
+        optNo: `لا`,
+        optYes: `نعم`,
+        formsClear: `مسح النموذج`,
+        formsCopied: `تم النسخ. يمكنكم لصقه في رسالة بريد.`,
+        formsSend: `تحويل إلى الموارد البشرية`,
+        formsSending: `جارٍ التحويل...`,
+        formsSent: `تم التحويل بنجاح إلى الموارد البشرية`,
+        formsFail: `فشل التحويل. حاولوا مرة أخرى أو توجهوا إلى الموارد البشرية.`,
+        formsNoLink: `التحويل غير مربوط بعد بنظام الموارد البشرية، ولذلك لم يُرسل شيء.`,
+        formsMissing: `املؤوا كل الحقول الإلزامية قبل الحفظ.`,
+        formsReq: `حقل إلزامي`,
+        menuOpen: `القائمة: نماذج الاستقبال`,
+        menuClose: `إغلاق القائمة`,
+        task4: `لقاء مع المدير المباشر والتعرف على الفريق`,
+        task6: `إتمام الدورات التعليمية`,
         docTitle: `مساعد الاستقبال`,
         imgAlt: `كلب صغير بنظرة متردّدة`,
         title: `موظفون جدد؟ لا تقلقوا، نحن هنا من أجلكم!`,
-        loginSub: `اضغطوا على «متابعة» للدخول.`,
-        loginBtn: `متابعة`,
         logout: `خروج`,
         lead: `اختاروا موضوعًا لعرض الأسئلة الشائعة، أو اسألوا دوبي في المحادثة.`,
         faqTitle: `الأسئلة الشائعة`, chipsLabel: `التصفية حسب الموضوع`, all: `الكل`,
@@ -992,6 +1291,14 @@
         policyYes3: `قول «لا» بوضوح وطلب التوقف، والتوجه إلى الموارد البشرية حتى عند عدم التأكد، دون خوف من الأذى`,
         policyNote: `حتى السلوك الذي يتم على سبيل المزاح قد يُعدّ تحرشًا. وعند الشك، نمتنع.`,
         stepClose: `فهمت`,
+        tasksTitle: `مهامي للأسبوع الأول`,
+        tasksSub: `ضعوا علامة على كل مهمة أنجزتموها. تُحفظ العلامة في هذا المتصفح.`,
+        tasksProgress: `تم إنجاز {n} من {m} مهام`,
+        tasksDone: `تم إنجاز كل المهام، أحسنتم!`,
+        task1: `نموذج 101`,
+        task2: `تفاصيل الحساب البنكي`,
+        task3: `إعداد الحاسوب والوصول إلى الأنظمة`,
+        task5: `استلام بطاقة الموظف`,
         policyP: `تلتزم الشركة بتوفير بيئة عمل آمنة ومحترمة. يُحظر التحرش الجنسي والانتقام وفقًا لقانون منع التحرش الجنسي، وقد يشكّلان جريمة جنائية وضررًا مدنيًا.`,
         policyL1: `كما يُحظر الانتقام ممن قدّم شكوى بحسن نية أو ساعد في التحقيق فيها.`,
         policyL2: `إجراءات الشركة في هذا الموضوع، بما في ذلك طريقة تقديم الشكوى ومعالجتها، متاحة للاطلاع لدى قسم الموارد البشرية.`,
@@ -1026,7 +1333,7 @@
         [`كيف يبدو الأسبوع الأول؟`, `الأحد: تعارف واستلام المعدات والصلاحيات. من الاثنين إلى الأربعاء: لقاءات مع الفريق ومع أصحاب المناصب الرئيسية. الخميس: حديث تلخيصي للأسبوع مع المدير وتحديد أهداف للأيام الثلاثين الأولى.`, `اسبوع اول خطة استقبال اهداف جدول`],
         [`كم يومًا من الإجازة يحق لي؟`, `في السنة الأولى تتراكم لكم 12 يوم إجازة في السنة، بحسب نسبة الوظيفة. ابتداءً من السنة الثالثة يمكن الوصول إلى 16 يومًا. يظهر الرصيد في كشف الراتب وفي نظام الحضور.`, `اجازة عطلة ايام رصيد تراكم`],
         [`كيف أطلب إجازة؟`, `تُقدَّم الطلبات في نظام الحضور قبل أسبوع على الأقل، ويوافق عليها المدير. يُفضَّل تنسيق إجازة تزيد على خمسة أيام متتالية قبل شهر.`, `طلب موافقة اجازة نظام حضور`],
-        [`ماذا أفعل عند المرض؟`, `أبلغوا المدير حتى الساعة 9:00 صباحًا برسالة أو بالهاتف. ابتداءً من اليوم الثاني تلزم شهادة مرضية من الطبيب ويجب رفعها إلى نظام الحضور.`, `مرض مريض شهادة طبيب غياب`],
+        [`ماذا أفعل عند المرض؟`, `أبلغوا المدير حتى الساعة 9:00 صباحًا برسالة أو بالهاتف. ابتداءً من اليوم الثاني تلزم شهادة مرضية من الطبيب ويجب رفعها إلى نظام الحضور. يتوفر 18 يوم مرض في السنة، بواقع تراكم 1.5 يوم في الشهر، ويمكن تراكم ما يصل إلى 90 يوم مرض في المجموع.`, `مرض مريض شهادة طبيب غياب أيام تراكم كم`],
         [`متى يُدفع الراتب؟`, `يُدفع الراتب في التاسع من الشهر عن الشهر السابق. إذا وافق التاريخ عطلة نهاية الأسبوع، يُدفع في يوم العمل السابق. يُرسل كشف الراتب إلى بريدكم الإلكتروني الشخصي.`, `راتب اجر كشف دفع تاريخ`],
         [`ما المزايا التي أحصل عليها؟`, `دعم للوجبات حتى 50 شيكلًا في اليوم، وصندوق ادخار للتأهيل بعد ستة أشهر، وتأمين صحي تكميلي، وميزانية سنوية للدراسة. التفاصيل الكاملة في كتيّب المزايا.`, `مزايا صندوق تأمين تقاعد دراسة وجبات دعم`],
         [`كيف أقدّم طلب استرداد مصاريف؟`, `صوّروا الإيصال وارفعوه إلى نظام المصاريف حتى نهاية الشهر. يُضاف المبلغ المسترد إلى الراتب التالي. المصروف الذي يزيد على 500 شيكل يحتاج إلى موافقة مسبقة.`, `استرداد مصاريف ايصال سفر بطاقة ائتمان`],
@@ -1043,11 +1350,88 @@
     en: {
       dir: "ltr", ext: "ext.",
       ui: {
+        loginSub: `Choose how to sign in.`,
+        loginBtn: `Employee sign-in`,
+        hrBtn: `HR sign-in`,
+        hrUser: `Username`,
+        hrPass: `Password`,
+        hrLogin: `Sign in`,
+        hrBad: `Incorrect username or password.`,
+        hrWait: `Too many attempts. Try again in half a minute.`,
+        hrOpened: `The HR table opened in a new tab.`,
+        hrAppTitle: `HR: onboarding tracker`,
+        hrDemo: `Demo mode: the employees in the table are examples, and details filled in on the site are saved only in this browser, so only those appear here.`,
+        hrTblTitle: `Employee progress`,
+        hrApprove: `Approve the details and remove from the list`,
+        hrRestore: `Show all employees again`,
+        hrNoneLeft: `All details approved. No employees in the list.`,
+        hrFormsTitle: `Submitted forms`,
+        hrColEmp: `Employee`,
+        hrColProg: `Progress`,
+        hrColMissing: `Missing`,
+        hrColF101: `Form 101`,
+        hrColBank: `Bank account`,
+        hrSampleTag: `Example`,
+        hrYouTag: `From this device`,
+        hrStatEmp: `Employees onboarding`,
+        hrStatAvg: `Average progress`,
+        hrStatDone: `Completed everything`,
+        hrStatNoForm: `Missing a form`,
+        hrNoForms: `No form has been submitted from this browser yet.`,
+        hrAllDone: `All done`,
+        formsSentDemo: `Successfully sent to HR (demo: saved in this browser)`,
+        hrNoLink: `HR sign-in is not connected yet. For the details employees fill in to appear there, a protected storage place has to be connected (for example, a company spreadsheet).`,
+        tasksName: `Full name (so HR can see your progress)`,
+        tasksMail: `Email`,
+        tasksSyncOk: `Progress updated with HR`,
+        tasksSyncFail: `Updating HR failed. Please try again later.`,
+        tasksLocal: `Progress saved (demo: it appears on the HR screen in this browser).`,
+        tasksNeed: `For HR to see your progress, enter your full name and email.`,
+        formsTitle: `Onboarding forms`,
+        formsSub: `Fill in the details and click "Send to HR".`,
+        formsWarn: `This information is sensitive and intended for HR only.`,
+        formsHeb: `Please fill in the details themselves in Hebrew.`,
+        f101Title: `Form 101 details`,
+        f101Note: `This is a details form to make onboarding easier. It does not replace the official Tax Authority form, and HR will send you that one to sign.`,
+        fBankTitle: `Bank account details`,
+        fBankNote: `For salary deposit. The account must be in your name.`,
+        flName: `Full name`,
+        flId: `ID number`,
+        flBirth: `Date of birth`,
+        flAddr: `Home address`,
+        flPhone: `Mobile phone`,
+        flMarital: `Marital status`,
+        flKids: `Number of children under 18`,
+        flStart: `Start date`,
+        flOther: `Do you have other income?`,
+        flNote: `Notes`,
+        flBank: `Bank name`,
+        flBankNo: `Bank number`,
+        flBranch: `Branch number`,
+        flAcc: `Account number`,
+        optSingle: `Single`,
+        optMarried: `Married`,
+        optDivorced: `Divorced`,
+        optWidowed: `Widowed`,
+        optSeparated: `Separated`,
+        optNo: `No`,
+        optYes: `Yes`,
+        formsClear: `Clear form`,
+        formsCopied: `Copied. You can paste it into an email.`,
+        formsSend: `Send to HR`,
+        formsSending: `Sending...`,
+        formsSent: `Successfully sent to HR`,
+        formsFail: `Sending failed. Please try again or contact HR.`,
+        formsNoLink: `Sending is not connected to the HR system yet, so nothing was sent.`,
+        formsMissing: `Fill in all required fields before saving.`,
+        formsReq: `Required field`,
+        menuOpen: `Menu: onboarding forms`,
+        menuClose: `Close menu`,
+        task4: `Meeting with your direct manager and getting to know the team`,
+        task6: `Completing the e-learning courses`,
         docTitle: `Onboarding assistant`,
         imgAlt: `A small dog with a hesitant look`,
         title: `New employees? No worries, we are here for you!`,
-        loginSub: `Click "Continue" to enter.`,
-        loginBtn: `Continue`,
         logout: `Log out`,
         lead: `Choose a topic to see common questions, or ask Dovi in the chat.`,
         faqTitle: `Frequently asked questions`, chipsLabel: `Filter by topic`, all: `All`,
@@ -1081,6 +1465,14 @@
         policyYes3: `Saying "no" clearly and asking for it to stop, and turning to HR even when unsure, without fear of harm`,
         policyNote: `Even behavior meant as a joke can count as harassment. When in doubt, don't.`,
         stepClose: `Got it`,
+        tasksTitle: `My tasks for the first week`,
+        tasksSub: `Tick each task as you finish it. Your progress is saved in this browser.`,
+        tasksProgress: `{n} of {m} tasks completed`,
+        tasksDone: `All tasks completed, well done!`,
+        task1: `Form 101`,
+        task2: `Bank account details`,
+        task3: `Computer and system access setup`,
+        task5: `Collecting your employee card`,
         policyP: `The company is committed to a safe and respectful workplace. Sexual harassment and retaliation are prohibited under the Prevention of Sexual Harassment Law and may constitute a criminal offense and a civil wrong.`,
         policyL1: `Retaliation against anyone who filed a complaint in good faith or helped investigate it is also prohibited.`,
         policyL2: `The company's policy on this subject, including how to file a complaint and how it is handled, is available for review at Human Resources.`,
@@ -1115,7 +1507,7 @@
         [`What does the first week look like?`, `Sunday: introductions, receiving equipment and permissions. Monday to Wednesday: meetings with the team and key people. Thursday: a weekly wrap-up conversation with your manager and setting goals for the first 30 days.`, `first week plan onboarding goals schedule`],
         [`How many vacation days do I get?`, `In the first year you accrue 12 vacation days a year, in proportion to your job percentage. From the third year you can reach 16 days. Your balance appears on your payslip and in the attendance system.`, `vacation holiday days leave balance accrue`],
         [`How do I request vacation?`, `Submit a request in the attendance system at least a week in advance, and your manager approves it. For vacation of more than five consecutive days, it is best to coordinate a month ahead.`, `request approval vacation holiday attendance system`],
-        [`What do I do when I am sick?`, `Notify your manager by 9:00 in the morning, by message or phone. From the second day you need a doctor's sick note and must upload it to the attendance system.`, `sick illness doctor note absence`],
+        [`What do I do when I am sick?`, `Notify your manager by 9:00 in the morning, by message or phone. From the second day you need a doctor's sick note and must upload it to the attendance system. You have 18 sick days a year, accrued at 1.5 days per month, and you can accumulate up to 90 sick days in total.`, `sick illness doctor note absence days accrual how many`],
         [`When is salary paid?`, `Salary is paid on the 9th of the month for the previous month. If the date falls on a weekend, it is paid on the previous working day. The payslip is sent to your personal email.`, `salary pay payslip payment date wage`],
         [`What benefits do I have?`, `Meal subsidy of up to 50 NIS a day, an advanced study fund after six months, supplementary health insurance and an annual study budget. Full details are in the benefits booklet.`, `benefits study fund insurance pension education meal subsidy`],
         [`How do I submit an expense claim?`, `Take a photo of the receipt and upload it to the expenses system by the end of the month. The reimbursement is paid with the next salary. An expense above 500 NIS requires prior approval.`, `expense expenses reimbursement receipt travel credit card claim`],
@@ -1132,11 +1524,88 @@
     ru: {
       dir: "ltr", ext: "доб.",
       ui: {
+        loginSub: `Выберите, как войти.`,
+        loginBtn: `Вход для сотрудника`,
+        hrBtn: `Вход для отдела кадров`,
+        hrUser: `Имя пользователя`,
+        hrPass: `Пароль`,
+        hrLogin: `Войти`,
+        hrBad: `Неверное имя пользователя или пароль.`,
+        hrWait: `Слишком много попыток. Повторите через полминуты.`,
+        hrOpened: `Таблица отдела кадров открыта в новой вкладке.`,
+        hrAppTitle: `Отдел кадров: ход адаптации`,
+        hrDemo: `Демонстрационный режим: сотрудники в таблице являются примерами, а данные, введённые на сайте, сохраняются только в этом браузере, поэтому здесь видны только они.`,
+        hrTblTitle: `Прогресс сотрудников`,
+        hrApprove: `Подтвердить данные и убрать из списка`,
+        hrRestore: `Показать всех сотрудников снова`,
+        hrNoneLeft: `Все данные подтверждены. В списке нет сотрудников.`,
+        hrFormsTitle: `Отправленные формы`,
+        hrColEmp: `Сотрудник`,
+        hrColProg: `Прогресс`,
+        hrColMissing: `Не хватает`,
+        hrColF101: `Форма 101`,
+        hrColBank: `Банковский счёт`,
+        hrSampleTag: `Пример`,
+        hrYouTag: `С этого устройства`,
+        hrStatEmp: `Сотрудников в адаптации`,
+        hrStatAvg: `Средний прогресс`,
+        hrStatDone: `Выполнили всё`,
+        hrStatNoForm: `Не хватает формы`,
+        hrNoForms: `Из этого браузера ещё не отправлено ни одной формы.`,
+        hrAllDone: `Всё выполнено`,
+        formsSentDemo: `Успешно передано в отдел кадров (демо: сохранено в этом браузере)`,
+        hrNoLink: `Вход для отдела кадров пока не подключён. Чтобы данные, которые вводят сотрудники, отображались там, нужно подключить защищённое хранилище (например, таблицу компании).`,
+        tasksName: `Полное имя (чтобы отдел кадров видел ваш прогресс)`,
+        tasksMail: `Эл. почта`,
+        tasksSyncOk: `Прогресс обновлён в отделе кадров`,
+        tasksSyncFail: `Не удалось обновить данные в отделе кадров. Повторите попытку позже.`,
+        tasksLocal: `Прогресс сохранён (демо: он отображается на экране отдела кадров в этом браузере).`,
+        tasksNeed: `Чтобы отдел кадров видел ваш прогресс, укажите полное имя и адрес эл. почты.`,
+        formsTitle: `Формы адаптации`,
+        formsSub: `Заполните данные и нажмите «Передать в отдел кадров».`,
+        formsWarn: `Информация конфиденциальна и предназначена только для отдела кадров.`,
+        formsHeb: `Сами данные необходимо заполнять на иврите.`,
+        f101Title: `Данные для формы 101`,
+        f101Note: `Это форма данных для удобства адаптации. Она не заменяет официальную форму Налогового управления, которую отдел кадров передаст вам на подпись.`,
+        fBankTitle: `Данные банковского счёта`,
+        fBankNote: `Для перечисления зарплаты. Счёт должен быть открыт на ваше имя.`,
+        flName: `Полное имя`,
+        flId: `Номер удостоверения личности`,
+        flBirth: `Дата рождения`,
+        flAddr: `Адрес проживания`,
+        flPhone: `Мобильный телефон`,
+        flMarital: `Семейное положение`,
+        flKids: `Количество детей до 18 лет`,
+        flStart: `Дата начала работы`,
+        flOther: `Есть ли у вас дополнительные доходы?`,
+        flNote: `Примечания`,
+        flBank: `Название банка`,
+        flBankNo: `Номер банка`,
+        flBranch: `Номер отделения`,
+        flAcc: `Номер счёта`,
+        optSingle: `Не женат / не замужем`,
+        optMarried: `Женат / замужем`,
+        optDivorced: `Разведён(а)`,
+        optWidowed: `Вдовец / вдова`,
+        optSeparated: `Живёт отдельно`,
+        optNo: `Нет`,
+        optYes: `Да`,
+        formsClear: `Очистить форму`,
+        formsCopied: `Скопировано. Можно вставить в письмо.`,
+        formsSend: `Передать в отдел кадров`,
+        formsSending: `Передача...`,
+        formsSent: `Успешно передано в отдел кадров`,
+        formsFail: `Не удалось передать. Повторите попытку или обратитесь в отдел кадров.`,
+        formsNoLink: `Передача пока не подключена к системе отдела кадров, поэтому ничего не отправлено.`,
+        formsMissing: `Заполните все обязательные поля перед сохранением.`,
+        formsReq: `Обязательное поле`,
+        menuOpen: `Меню: формы адаптации`,
+        menuClose: `Закрыть меню`,
+        task4: `Встреча с непосредственным руководителем и знакомство с командой`,
+        task6: `Прохождение обучающих курсов`,
         docTitle: `Помощник по адаптации`,
         imgAlt: `Маленькая собака с неуверенным взглядом`,
         title: `Недавно в компании? Не волнуйтесь, мы поможем!`,
-        loginSub: `Нажмите «Продолжить», чтобы войти.`,
-        loginBtn: `Продолжить`,
         logout: `Выйти`,
         lead: `Выберите тему, чтобы увидеть частые вопросы, или спросите Дови в чате.`,
         faqTitle: `Частые вопросы`, chipsLabel: `Фильтр по теме`, all: `Все`,
@@ -1170,6 +1639,14 @@
         policyYes3: `Чётко сказать «нет» и попросить прекратить, а также обратиться в HR, даже если не уверены, не опасаясь последствий`,
         policyNote: `Даже поведение «в шутку» может считаться домогательством. Если сомневаетесь, воздержитесь.`,
         stepClose: `Понятно`,
+        tasksTitle: `Мои задачи на первую неделю`,
+        tasksSub: `Отмечайте выполненные задачи. Отметки сохраняются в этом браузере.`,
+        tasksProgress: `Выполнено {n} из {m} задач`,
+        tasksDone: `Все задачи выполнены, отлично!`,
+        task1: `Форма 101`,
+        task2: `Банковские реквизиты`,
+        task3: `Настройка компьютера и доступов`,
+        task5: `Получение карты сотрудника`,
         policyP: `Компания стремится обеспечить безопасную и уважительную рабочую среду. Сексуальные домогательства и притеснение запрещены Законом о предотвращении сексуальных домогательств и могут быть уголовным преступлением и гражданским правонарушением.`,
         policyL1: `Также запрещено притеснение тех, кто добросовестно подал жалобу или помогал в её рассмотрении.`,
         policyL2: `С правилами компании по этому вопросу, включая порядок подачи и рассмотрения жалоб, можно ознакомиться в отделе кадров.`,
@@ -1204,7 +1681,7 @@
         [`Как проходит первая неделя?`, `Воскресенье: знакомство, получение оборудования и доступов. С понедельника по среду: встречи с командой и ключевыми специалистами. Четверг: итоговая беседа за неделю с руководителем и постановка целей на первые 30 дней.`, `первая неделя план адаптация цели расписание`],
         [`Сколько дней отпуска мне положено?`, `В первый год начисляется 12 дней отпуска, пропорционально размеру ставки. С третьего года отпуск увеличивается до 16 дней. Остаток указан в расчётном листке и в системе учёта посещаемости.`, `отпуск выходные дни остаток накопление`],
         [`Как оформить отпуск?`, `Подайте заявку в системе учёта посещаемости не позднее чем за неделю, и руководитель её утвердит. Отпуск более пяти дней подряд лучше согласовать за месяц.`, `заявка отпуск согласование система посещаемости`],
-        [`Что делать, если я заболел?`, `Сообщите руководителю до 9:00 утра сообщением или по телефону. Со второго дня нужна справка от врача, которую нужно загрузить в систему учёта посещаемости.`, `болезнь больничный справка врач отсутствие заболел`],
+        [`Что делать, если я заболел?`, `Сообщите руководителю до 9:00 утра сообщением или по телефону. Со второго дня нужна справка от врача, которую нужно загрузить в систему учёта посещаемости. В году положено 18 больничных дней, они накапливаются по 1,5 дня в месяц, а всего можно накопить до 90 дней.`, `дней накопление сколько болезнь больничный справка врач отсутствие заболел`],
         [`Когда выплачивается зарплата?`, `Зарплата выплачивается 9 числа за предыдущий месяц. Если эта дата приходится на выходной, её выплачивают в предыдущий рабочий день. Расчётный листок приходит на личную почту.`, `зарплата оплата расчётный листок выплата дата`],
         [`Какие у меня льготы?`, `Дотация на питание до 50 шекелей в день, фонд повышения квалификации через полгода, дополнительная медицинская страховка и годовой бюджет на обучение. Подробности — в брошюре о льготах.`, `льготы фонд страховка пенсия обучение питание дотация`],
         [`Как подать заявку на возмещение расходов?`, `Сфотографируйте чек и загрузите его в систему учёта расходов до конца месяца. Возмещение выплачивается вместе со следующей зарплатой. Расходы свыше 500 шекелей требуют предварительного согласования.`, `возмещение расходы чек проезд карта кредитная`],
@@ -1221,11 +1698,88 @@
     fr: {
       dir: "ltr", ext: "poste",
       ui: {
+        loginSub: `Choisissez comment vous connecter.`,
+        loginBtn: `Connexion employé`,
+        hrBtn: `Connexion RH`,
+        hrUser: `Nom d'utilisateur`,
+        hrPass: `Mot de passe`,
+        hrLogin: `Se connecter`,
+        hrBad: `Nom d'utilisateur ou mot de passe incorrect.`,
+        hrWait: `Trop de tentatives. Réessayez dans une demi-minute.`,
+        hrOpened: `Le tableau des RH s'est ouvert dans un nouvel onglet.`,
+        hrAppTitle: `RH : suivi de l'intégration`,
+        hrDemo: `Mode démo : les employés du tableau sont des exemples, et les informations saisies sur le site sont enregistrées uniquement dans ce navigateur, c'est pourquoi seules celles-ci apparaissent ici.`,
+        hrTblTitle: `Progression des employés`,
+        hrApprove: `Valider les informations et retirer de la liste`,
+        hrRestore: `Afficher à nouveau tous les employés`,
+        hrNoneLeft: `Toutes les informations sont validées. Aucun employé dans la liste.`,
+        hrFormsTitle: `Formulaires transmis`,
+        hrColEmp: `Employé`,
+        hrColProg: `Progression`,
+        hrColMissing: `Manquant`,
+        hrColF101: `Formulaire 101`,
+        hrColBank: `Compte bancaire`,
+        hrSampleTag: `Exemple`,
+        hrYouTag: `Depuis cet appareil`,
+        hrStatEmp: `Employés en intégration`,
+        hrStatAvg: `Progression moyenne`,
+        hrStatDone: `Ont tout terminé`,
+        hrStatNoForm: `Formulaire manquant`,
+        hrNoForms: `Aucun formulaire n'a encore été transmis depuis ce navigateur.`,
+        hrAllDone: `Tout est terminé`,
+        formsSentDemo: `Transmis avec succès aux RH (démo : enregistré dans ce navigateur)`,
+        hrNoLink: `La connexion RH n'est pas encore reliée. Pour que les informations saisies par les employés y apparaissent, il faut relier un espace de stockage protégé (par exemple un tableau de l'entreprise).`,
+        tasksName: `Nom complet (pour que les RH voient votre progression)`,
+        tasksMail: `E-mail`,
+        tasksSyncOk: `Progression mise à jour auprès des RH`,
+        tasksSyncFail: `La mise à jour auprès des RH a échoué. Réessayez plus tard.`,
+        tasksLocal: `Progression enregistrée (démo : elle apparaît sur l'écran des RH dans ce navigateur).`,
+        tasksNeed: `Pour que les RH voient votre progression, indiquez votre nom complet et votre e-mail.`,
+        formsTitle: `Formulaires d'intégration`,
+        formsSub: `Remplissez les informations puis cliquez sur « Transmettre aux RH ».`,
+        formsWarn: `Ces informations sont sensibles et destinées uniquement aux RH.`,
+        formsHeb: `Les informations elles-mêmes doivent être saisies en hébreu.`,
+        f101Title: `Informations pour le formulaire 101`,
+        f101Note: `Il s'agit d'un formulaire d'informations pour faciliter l'intégration. Il ne remplace pas le formulaire officiel de l'administration fiscale, que les RH vous transmettront pour signature.`,
+        fBankTitle: `Coordonnées du compte bancaire`,
+        fBankNote: `Pour le versement du salaire. Le compte doit être à votre nom.`,
+        flName: `Nom complet`,
+        flId: `Numéro d'identité`,
+        flBirth: `Date de naissance`,
+        flAddr: `Adresse du domicile`,
+        flPhone: `Téléphone portable`,
+        flMarital: `Situation familiale`,
+        flKids: `Nombre d'enfants de moins de 18 ans`,
+        flStart: `Date de début de travail`,
+        flOther: `Avez-vous d'autres revenus ?`,
+        flNote: `Remarques`,
+        flBank: `Nom de la banque`,
+        flBankNo: `Numéro de la banque`,
+        flBranch: `Numéro de l'agence`,
+        flAcc: `Numéro de compte`,
+        optSingle: `Célibataire`,
+        optMarried: `Marié(e)`,
+        optDivorced: `Divorcé(e)`,
+        optWidowed: `Veuf/veuve`,
+        optSeparated: `Séparé(e)`,
+        optNo: `Non`,
+        optYes: `Oui`,
+        formsClear: `Effacer le formulaire`,
+        formsCopied: `Copié. Vous pouvez le coller dans un e-mail.`,
+        formsSend: `Transmettre aux RH`,
+        formsSending: `Transmission...`,
+        formsSent: `Transmis avec succès aux RH`,
+        formsFail: `La transmission a échoué. Réessayez ou contactez les RH.`,
+        formsNoLink: `La transmission n'est pas encore reliée au système des RH, donc rien n'a été envoyé.`,
+        formsMissing: `Remplissez tous les champs obligatoires avant d'enregistrer.`,
+        formsReq: `Champ obligatoire`,
+        menuOpen: `Menu : formulaires d'intégration`,
+        menuClose: `Fermer le menu`,
+        task4: `Rencontre avec le responsable direct et découverte de l'équipe`,
+        task6: `Suivi des formations en ligne`,
         docTitle: `Assistant d'intégration`,
         imgAlt: `Un petit chien au regard hésitant`,
         title: `Nouveaux collaborateurs ? Pas d'inquiétude, nous sommes là pour vous !`,
-        loginSub: `Cliquez sur « Continuer » pour entrer.`,
-        loginBtn: `Continuer`,
         logout: `Se déconnecter`,
         lead: `Choisissez un sujet pour voir les questions fréquentes, ou posez votre question à Dovi dans le chat.`,
         faqTitle: `Questions fréquentes`, chipsLabel: `Filtrer par sujet`, all: `Tout`,
@@ -1259,6 +1813,14 @@
         policyYes3: `Dire clairement « non » et demander l'arrêt, et s'adresser aux RH même en cas de doute, sans craindre de représailles`,
         policyNote: `Même un comportement « pour rire » peut être du harcèlement. Dans le doute, on s'abstient.`,
         stepClose: `Compris`,
+        tasksTitle: `Mes tâches de la première semaine`,
+        tasksSub: `Cochez chaque tâche terminée. La progression est enregistrée dans ce navigateur.`,
+        tasksProgress: `{n} tâches sur {m} terminées`,
+        tasksDone: `Toutes les tâches sont terminées, bravo !`,
+        task1: `Formulaire 101`,
+        task2: `Coordonnées bancaires`,
+        task3: `Configuration de l'ordinateur et des accès`,
+        task5: `Retrait de la carte de salarié`,
         policyP: `L'entreprise s'engage à offrir un environnement de travail sûr et respectueux. Le harcèlement sexuel et les représailles sont interdits par la loi israélienne sur la prévention du harcèlement sexuel et peuvent constituer une infraction pénale et un délit civil.`,
         policyL1: `Les représailles contre toute personne ayant déposé une plainte de bonne foi ou aidé à son instruction sont également interdites.`,
         policyL2: `La procédure de l'entreprise en la matière, y compris la manière de déposer une plainte et son traitement, peut être consultée auprès des Ressources humaines.`,
@@ -1293,7 +1855,7 @@
         [`À quoi ressemble la première semaine ?`, `Dimanche : présentations, remise du matériel et des accès. Du lundi au mercredi : rencontres avec l'équipe et les interlocuteurs clés. Jeudi : bilan de la semaine avec votre responsable et définition des objectifs pour les 30 premiers jours.`, `première semaine programme intégration objectifs planning`],
         [`Combien de jours de congé ai-je ?`, `La première année, vous acquérez 12 jours de congé par an, selon votre taux d'activité. À partir de la troisième année, vous pouvez atteindre 16 jours. Votre solde figure sur la fiche de paie et dans le système de présence.`, `congé congés vacances jours solde acquisition`],
         [`Comment demander des congés ?`, `Déposez une demande dans le système de présence au moins une semaine à l'avance ; votre responsable l'approuve. Pour plus de cinq jours consécutifs, mieux vaut s'organiser un mois avant.`, `demande approbation congé congés système présence`],
-        [`Que faire en cas de maladie ?`, `Prévenez votre responsable avant 9 h 00 du matin, par message ou par téléphone. À partir du deuxième jour, un arrêt maladie du médecin est nécessaire et doit être déposé dans le système de présence.`, `maladie malade arrêt médecin absence`],
+        [`Que faire en cas de maladie ?`, `Prévenez votre responsable avant 9 h 00 du matin, par message ou par téléphone. À partir du deuxième jour, un arrêt maladie du médecin est nécessaire et doit être déposé dans le système de présence. Vous disposez de 18 jours de maladie par an, acquis à raison de 1,5 jour par mois, et vous pouvez en cumuler jusqu'à 90 au total.`, `jours cumul combien maladie malade arrêt médecin absence`],
         [`Quand le salaire est-il versé ?`, `Le salaire est versé le 9 du mois pour le mois précédent. Si cette date tombe un week-end, il est versé le jour ouvré précédent. La fiche de paie est envoyée à votre e-mail personnel.`, `salaire paie fiche paiement date`],
         [`De quels avantages est-ce que je bénéficie ?`, `Une aide au repas jusqu'à 50 NIS par jour, un fonds de formation après six mois, une assurance santé complémentaire et un budget annuel de formation. Tous les détails figurent dans le livret des avantages.`, `avantages fonds assurance retraite formation repas aide`],
         [`Comment demander le remboursement de frais ?`, `Photographiez le reçu et déposez-le dans le système de notes de frais avant la fin du mois. Le remboursement est versé avec le salaire suivant. Une dépense supérieure à 500 NIS nécessite une autorisation préalable.`, `remboursement frais reçu déplacement carte crédit`],
@@ -1386,6 +1948,8 @@
     qsa(".lang-select").forEach(function (el) { el.value = l; });
     prepSearch();
     renderAbout();
+    renderTasks();
+    renderForms();
     renderContacts();
     buildChips();
     render();
@@ -1583,6 +2147,275 @@
     $("launcher").setAttribute("aria-expanded", "false");
     $("launcher").focus();
   }
+
+  /* ---------- משימות לשבוע הראשון (נשמר בדפדפן בלבד) ---------- */
+  var TASK_COUNT = 6;
+  function loadTasks() {
+    try { var v = JSON.parse(localStorage.getItem("onboarding-tasks") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveTasks(arr) { try { localStorage.setItem("onboarding-tasks", JSON.stringify(arr)); } catch (e) {} }
+  function loadMe() {
+    try { return JSON.parse(localStorage.getItem("onboarding-me") || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveMe() {
+    try { localStorage.setItem("onboarding-me", JSON.stringify({ name: $("meName").value.trim(), mail: $("meMail").value.trim() })); } catch (e) {}
+  }
+  var syncTimer = null;
+  function syncProgress() {
+    var msg = $("syncMsg");
+    var name = $("meName").value.trim(), mail = $("meMail").value.trim();
+    var done = loadTasks().filter(function (x) { return x >= 1 && x <= TASK_COUNT; }).sort();
+    if (!HR_ENDPOINT) { msg.className = "fmsg"; msg.textContent = t("tasksLocal"); return; }
+    if (!name || mail.indexOf("@") < 1) { msg.className = "fmsg err"; msg.textContent = t("tasksNeed"); return; }
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      var tasks = [];
+      for (var i = 1; i <= TASK_COUNT; i++) tasks.push({ n: i, title: t("task" + i), done: done.indexOf(i) !== -1 });
+      fetch(HR_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ form: "progress", data: { name: name, mail: mail, tasks: tasks } }) })
+        .then(function (r) { if (!r.ok) throw new Error("bad"); msg.className = "fmsg ok"; msg.textContent = t("tasksSyncOk"); })
+        .catch(function () { msg.className = "fmsg err"; msg.textContent = t("tasksSyncFail"); });
+    }, 600);
+  }
+  function renderTasks() {
+    var list = $("taskList");
+    if (!list) return;
+    var done = loadTasks();
+    list.innerHTML = "";
+    for (var i = 1; i <= TASK_COUNT; i++) {
+      (function (n) {
+        var li = document.createElement("li");
+        var lab = document.createElement("label");
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = "task" + n;
+        cb.checked = done.indexOf(n) !== -1;
+        var sp = document.createElement("span");
+        sp.textContent = t("task" + n);
+        if (cb.checked) li.className = "done";
+        cb.addEventListener("change", function () {
+          var cur = loadTasks().filter(function (x) { return x !== n; });
+          if (cb.checked) cur.push(n);
+          saveTasks(cur);
+          renderTasks();
+          syncProgress();
+        });
+        lab.appendChild(cb); lab.appendChild(sp); li.appendChild(lab); list.appendChild(li);
+      })(i);
+    }
+    var c = done.filter(function (x) { return x >= 1 && x <= TASK_COUNT; }).length;
+    $("progFill").style.width = Math.round(c / TASK_COUNT * 100) + "%";
+    $("progBar").setAttribute("aria-valuenow", String(c));
+    $("progText").textContent = c === TASK_COUNT ? t("tasksDone") : t("tasksProgress", { n: c, m: TASK_COUNT });
+  }
+
+  /* ---------- טפסי קליטה: נשמרים כקובץ בלבד, בלי שמירה בדפדפן ובלי שליחה ---------- */
+  /* כתובת השרת שמקבל את הטפסים (למשל טופס של החברה). כל עוד היא ריקה, שום דבר לא נשלח והאתר אומר זאת. */
+  var HR_ENDPOINT = "";
+  /* קישור לטבלה/מערכת המוגנת של משאבי אנוש, שבה מופיעים הטפסים שהעובדים מילאו. הכניסה אליה היא עם החשבון הארגוני של משאבי אנוש. */
+  var HR_PORTAL_URL = "";
+  var FORMS = [
+    { id: "f101", title: "f101Title", note: "f101Note", file: "form-101-details.txt", fields: [
+      ["name", "flName", "text", 1], ["id", "flId", "tel", 1], ["birth", "flBirth", "date", 1], ["addr", "flAddr", "text", 1],
+      ["phone", "flPhone", "tel", 1], ["marital", "flMarital", ["optSingle", "optMarried", "optDivorced", "optWidowed", "optSeparated"], 1],
+      ["kids", "flKids", "number", 0], ["start", "flStart", "date", 1], ["other", "flOther", ["optNo", "optYes"], 1], ["note", "flNote", "area", 0]] },
+    { id: "fbank", title: "fBankTitle", note: "fBankNote", file: "bank-details.txt", fields: [
+      ["name", "flName", "text", 1], ["id", "flId", "tel", 1], ["bank", "flBank", "text", 1], ["bankno", "flBankNo", "tel", 1],
+      ["branch", "flBranch", "tel", 1], ["acc", "flAcc", "tel", 1]] }
+  ];
+  function formText(f) {
+    var out = [t(f.title), new Date().toLocaleDateString(LOCALES[lang]), ""];
+    f.fields.forEach(function (fd) {
+      var el = $(f.id + "_" + fd[0]);
+      out.push(t(fd[1]) + ": " + (el ? el.value.trim() : ""));
+    });
+    return out.join("\r\n");
+  }
+  function formValid(f) {
+    var ok = true;
+    f.fields.forEach(function (fd) {
+      var el = $(f.id + "_" + fd[0]);
+      var bad = fd[3] && !el.value.trim();
+      el.parentNode.classList.toggle("bad", !!bad);
+      if (bad) ok = false;
+    });
+    return ok;
+  }
+  function renderForms() {
+    var box = $("formsBox");
+    if (!box) return;
+    $("formsWarn").textContent = t("formsWarn");
+    var open = {};
+    qsa("#formsBox details").forEach(function (d) { open[d.id] = d.open; });
+    var vals = {};
+    qsa("#formsBox input, #formsBox select, #formsBox textarea").forEach(function (el) { vals[el.id] = el.value; });
+    box.textContent = "";
+    FORMS.forEach(function (f) {
+      var d = document.createElement("details");
+      d.id = f.id + "_d"; d.open = !!open[d.id];
+      var sm = document.createElement("summary");
+      var q = document.createElement("span"); q.className = "q"; q.textContent = t(f.title);
+      sm.appendChild(q); d.appendChild(sm);
+      var body = document.createElement("div"); body.className = "fbody";
+      var nt = document.createElement("p"); nt.className = "fnote"; nt.textContent = t(f.note); body.appendChild(nt);
+      var grid = document.createElement("div"); grid.className = "fgrid";
+      f.fields.forEach(function (fd) {
+        var w = document.createElement("div"); w.className = "ff";
+        var lb = document.createElement("label"); lb.htmlFor = f.id + "_" + fd[0]; lb.textContent = t(fd[1]) + (fd[3] ? " *" : "");
+        var el;
+        if (Array.isArray(fd[2])) {
+          el = document.createElement("select");
+          var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "—"; el.appendChild(o0);
+          fd[2].forEach(function (k) { var o = document.createElement("option"); o.value = t(k); o.textContent = t(k); el.appendChild(o); });
+        } else if (fd[2] === "area") { el = document.createElement("textarea"); el.rows = 2; }
+        else { el = document.createElement("input"); el.type = fd[2]; if (fd[2] === "number") { el.min = "0"; el.max = "20"; } if (fd[2] === "tel") el.inputMode = "numeric"; }
+        el.id = f.id + "_" + fd[0]; el.autocomplete = "off";
+        if (vals[el.id] !== undefined) el.value = vals[el.id];
+        w.appendChild(lb); w.appendChild(el); grid.appendChild(w);
+      });
+      body.appendChild(grid);
+      var msg = document.createElement("p"); msg.className = "fmsg"; msg.setAttribute("aria-live", "polite");
+      var bt = document.createElement("div"); bt.className = "fbtns";
+      function mk(txt, main, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = t(txt); if (main) b.className = "main"; b.addEventListener("click", fn); bt.appendChild(b); }
+      var sending = false;
+      mk("formsSend", true, function () {
+        if (sending) return;
+        if (!formValid(f)) { msg.className = "fmsg err"; msg.textContent = t("formsMissing"); return; }
+        if (!HR_ENDPOINT) {
+          var dd = {};
+          f.fields.forEach(function (fd) { dd[fd[0]] = $(f.id + "_" + fd[0]).value.trim(); });
+          saveDemoForm(f.id, dd);
+          msg.className = "fmsg ok"; msg.textContent = t("formsSentDemo");
+          f.fields.forEach(function (fd) { $(f.id + "_" + fd[0]).value = ""; });
+          return;
+        }
+        sending = true; msg.className = "fmsg"; msg.textContent = t("formsSending");
+        var data = {};
+        f.fields.forEach(function (fd) { data[fd[0]] = $(f.id + "_" + fd[0]).value.trim(); });
+        fetch(HR_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ form: f.id, title: t(f.title), data: data, text: formText(f) }) })
+          .then(function (r) {
+            sending = false;
+            if (!r.ok) throw new Error("bad status");
+            msg.className = "fmsg ok"; msg.textContent = t("formsSent");
+            f.fields.forEach(function (fd) { $(f.id + "_" + fd[0]).value = ""; });
+          })
+          .catch(function () { sending = false; msg.className = "fmsg err"; msg.textContent = t("formsFail"); });
+      });
+      mk("formsClear", false, function () {
+        f.fields.forEach(function (fd) { var el = $(f.id + "_" + fd[0]); el.value = ""; el.parentNode.classList.remove("bad"); });
+        msg.textContent = "";
+      });
+      body.appendChild(bt); body.appendChild(msg);
+      d.appendChild(body); box.appendChild(d);
+    });
+  }
+
+  /* ---------- מסך משאבי אנוש (הדגמה) ---------- */
+  var SAMPLE_EMP = [
+    { name: "דנה לוי", mail: "dana.levi@example.com", done: [1, 2, 3, 4, 5, 6], f101: true, bank: true },
+    { name: "יוסי כהן", mail: "yossi.cohen@example.com", done: [1, 3], f101: true, bank: false },
+    { name: "מיכל אברהם", mail: "michal.abraham@example.com", done: [1, 2, 3, 4], f101: true, bank: true },
+    { name: "אורי שמעוני", mail: "uri.shimoni@example.com", done: [], f101: false, bank: false },
+    { name: "נועה פרידמן", mail: "noa.friedman@example.com", done: [2, 5, 6], f101: false, bank: true }
+  ];
+  function loadDemoForms() {
+    try { var v = JSON.parse(localStorage.getItem("onboarding-demo-forms") || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
+  }
+  function saveDemoForm(id, data) {
+    var ap = loadApproved().filter(function (k) { return k !== "me"; }); saveApproved(ap);
+    var all = loadDemoForms(); all[id] = { time: new Date().toISOString(), data: data };
+    try { localStorage.setItem("onboarding-demo-forms", JSON.stringify(all)); } catch (e) {}
+  }
+  function loadApproved() {
+    try { var v = JSON.parse(localStorage.getItem("onboarding-hr-approved") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveApproved(a) { try { localStorage.setItem("onboarding-hr-approved", JSON.stringify(a)); } catch (e) {} }
+  function hrCell(tr, text, cls) { var td = document.createElement("td"); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; }
+  function renderHr() {
+    $("hrOrg").textContent = ORG;
+    var me = { name: ($("meName").value || "").trim() || loadMe().name, mail: ($("meMail").value || "").trim() || loadMe().mail }, mine = loadTasks().filter(function (x) { return x >= 1 && x <= TASK_COUNT; });
+    var forms = loadDemoForms();
+    var approved = loadApproved();
+    var emps = SAMPLE_EMP.map(function (e) { return { key: e.mail, name: e.name, mail: e.mail, done: e.done, f101: e.f101, bank: e.bank, tag: t("hrSampleTag") }; });
+    if (me.name || mine.length || forms.f101 || forms.fbank) {
+      emps.unshift({ key: "me", name: me.name || "—", mail: me.mail || "", done: mine, f101: !!forms.f101, bank: !!forms.fbank, tag: t("hrYouTag") });
+    }
+    emps = emps.filter(function (e) { return approved.indexOf(e.key) === -1; });
+    if (approved.indexOf("me") !== -1) forms = {};
+    $("hrRestore").hidden = !approved.length;
+    var tot = 0, finished = 0, noForm = 0;
+    emps.forEach(function (e) { tot += e.done.length; if (e.done.length === TASK_COUNT) finished++; if (!e.f101 || !e.bank) noForm++; });
+    var avg = emps.length ? Math.round(tot / (emps.length * TASK_COUNT) * 100) : 0;
+    var st = $("hrStats"); st.textContent = "";
+    [[emps.length, t("hrStatEmp")], [avg + "%", t("hrStatAvg")], [finished, t("hrStatDone")], [noForm, t("hrStatNoForm")]].forEach(function (x) {
+      var d = document.createElement("div"); d.className = "hr-stat";
+      var b = document.createElement("b"); b.textContent = String(x[0]); var sp = document.createElement("span"); sp.textContent = x[1];
+      d.appendChild(b); d.appendChild(sp); st.appendChild(d);
+    });
+    var tb = $("hrTbl"); tb.textContent = "";
+    var hr = document.createElement("tr");
+    function th(txt, cls, title) { var h = document.createElement("th"); h.textContent = txt; if (cls) h.className = cls; if (title) h.title = title; hr.appendChild(h); }
+    th(t("hrColEmp"));
+    for (var i = 1; i <= TASK_COUNT; i++) th(String(i), "c", t("task" + i));
+    th(t("hrColProg")); th(t("hrColF101"), "c"); th(t("hrColBank"), "c"); th(t("hrColMissing")); th("", "c", t("hrApprove"));
+    var thead = document.createElement("thead"); thead.appendChild(hr); tb.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    emps.forEach(function (e) {
+      var tr = document.createElement("tr");
+      var td = document.createElement("td");
+      var nm = document.createElement("b"); nm.textContent = e.name; td.appendChild(nm);
+      var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = e.tag; td.appendChild(tg);
+      if (e.mail) { var ml = document.createElement("span"); ml.className = "mail"; ml.textContent = e.mail; td.appendChild(ml); }
+      tr.appendChild(td);
+      for (var k = 1; k <= TASK_COUNT; k++) { var ok = e.done.indexOf(k) !== -1; hrCell(tr, ok ? "✓" : "—", "c " + (ok ? "ok" : "no")); }
+      var pt = document.createElement("td");
+      var bar = document.createElement("span"); bar.className = "hr-bar"; var fill = document.createElement("i"); fill.style.width = Math.round(e.done.length / TASK_COUNT * 100) + "%"; bar.appendChild(fill);
+      pt.appendChild(bar); pt.appendChild(document.createTextNode(e.done.length + "/" + TASK_COUNT)); tr.appendChild(pt);
+      hrCell(tr, e.f101 ? "✓" : "—", "c " + (e.f101 ? "ok" : "no"));
+      hrCell(tr, e.bank ? "✓" : "—", "c " + (e.bank ? "ok" : "no"));
+      var miss = []; for (var j = 1; j <= TASK_COUNT; j++) if (e.done.indexOf(j) === -1) miss.push(t("task" + j));
+      hrCell(tr, miss.length ? miss.join(", ") : t("hrAllDone"));
+      var ck = document.createElement("td"); ck.className = "c";
+      var cb = document.createElement("button"); cb.type = "button"; cb.className = "hr-ck"; cb.setAttribute("aria-label", t("hrApprove") + ": " + e.name); cb.title = t("hrApprove");
+      cb.addEventListener("click", function () {
+        if (cb.classList.contains("on")) return;
+        cb.classList.add("on"); cb.textContent = "✓";
+        setTimeout(function () { tr.classList.add("leaving"); }, 450);
+        setTimeout(function () {
+          var a = loadApproved(); if (a.indexOf(e.key) === -1) a.push(e.key); saveApproved(a);
+          if (e.key === "me") { try { localStorage.removeItem("onboarding-demo-forms"); } catch (x) {} }
+          renderHr();
+        }, 800);
+      });
+      ck.appendChild(cb); tr.appendChild(ck);
+      tbody.appendChild(tr);
+    });
+    if (!emps.length) { var er = document.createElement("tr"); var ec = document.createElement("td"); ec.colSpan = TASK_COUNT + 5; ec.className = "hr-empty"; ec.textContent = t("hrNoneLeft"); er.appendChild(ec); tbody.appendChild(er); }
+    tb.appendChild(tbody);
+    var lg = $("hrLegend"); lg.textContent = "";
+    for (var q = 1; q <= TASK_COUNT; q++) { var li = document.createElement("li"); li.textContent = t("task" + q); lg.appendChild(li); }
+    var fb = $("hrForms"); fb.textContent = "";
+    var any = false;
+    FORMS.forEach(function (f) {
+      var rec = forms[f.id]; if (!rec) return; any = true;
+      var box = document.createElement("div"); box.className = "hr-form";
+      var h = document.createElement("b"); h.textContent = t(f.title) + " · " + new Date(rec.time).toLocaleString(LOCALES[lang]); box.appendChild(h);
+      var dl = document.createElement("dl");
+      f.fields.forEach(function (fd) {
+        var dt = document.createElement("dt"); dt.textContent = t(fd[1]); var dd = document.createElement("dd"); dd.textContent = rec.data[fd[0]] || "—";
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+      box.appendChild(dl); fb.appendChild(box);
+    });
+    if (!any) { var p0 = document.createElement("p"); p0.className = "hr-empty"; p0.textContent = t("hrNoForms"); fb.appendChild(p0); }
+  }
+  function showHr() {
+    renderHr();
+    $("login").hidden = true; $("hrApp").hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function leaveHr() { $("hrApp").hidden = true; $("login").hidden = false; $("hrBox").hidden = true; }
+  $("hrLogout").addEventListener("click", leaveHr);
+  $("hrRestore").addEventListener("click", function () { saveApproved([]); renderHr(); });
 
   /* ---------- חלונות קופצים ---------- */
   function showThanks() {
@@ -1815,6 +2648,57 @@
     keepQuestion(v);
     $("askText").value = "";
   });
+  function openDrawer() {
+    var w = $("drawerWrap");
+    w.style.display = ""; w.hidden = false;
+    $("drawerClose").focus();
+  }
+  function closeDrawer() {
+    var w = $("drawerWrap");
+    w.hidden = true; w.style.display = "none";
+    $("burger").focus();
+  }
+  $("burger").addEventListener("click", openDrawer);
+  $("drawerClose").addEventListener("click", closeDrawer);
+  $("drawerWrap").addEventListener("click", function (e) { if (e.target === this) closeDrawer(); });
+  /* כניסת משאבי אנוש: שם משתמש וסיסמה נבדקים מול גיבוב (hash) בלבד. זו שכבה נוספת, וההגנה האמיתית היא ההרשאות של הטבלה בגוגל. */
+  var HR_HASH = "0b4e7a6ffd4bd008fccf727e3056ab9c959e9434583861c73739dd7e6c29978f";
+  var hrFails = 0, hrLockUntil = 0;
+  function sha256hex(str) {
+    var enc = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", enc).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  $("hrEnter").addEventListener("click", function () {
+    var box = $("hrBox");
+    box.hidden = !box.hidden;
+    $("hrMsg").textContent = "";
+    if (!box.hidden) $("hrUser").focus();
+  });
+  function hrTry() {
+    var m = $("hrMsg");
+    if (Date.now() < hrLockUntil) { m.textContent = t("hrWait"); return; }
+    var u = $("hrUser").value.trim().toLowerCase();
+    var p = $("hrPass").value.replace(/\s+/g, "").toUpperCase();
+    if (!window.crypto || !crypto.subtle) { m.textContent = t("hrBad"); return; }
+    sha256hex("hr-onboarding-v1|" + u + "|" + p).then(function (h) {
+      if (h !== HR_HASH) {
+        hrFails++;
+        if (hrFails >= 5) { hrLockUntil = Date.now() + 30000; hrFails = 0; m.textContent = t("hrWait"); }
+        else m.textContent = t("hrBad");
+        return;
+      }
+      hrFails = 0;
+      $("hrPass").value = "";
+      m.textContent = "";
+      showHr();
+    });
+  }
+  $("hrLogin").addEventListener("click", hrTry);
+  ["hrUser", "hrPass"].forEach(function (id) {
+    $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); hrTry(); } });
+  });
   $("thanksOk").addEventListener("click", hideThanks);
   $("thanks").addEventListener("click", function (e) { if (e.target === this) hideThanks(); });
   /* כל לחיצה או נגיעה בחלון הצהוב סוגרת אותו, והוא נסגר מעצמו אחרי 8 שניות */
@@ -1823,6 +2707,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (!$("praise").hidden) hidePraise();
+    else if (!$("drawerWrap").hidden) closeDrawer();
     else if (!$("thanks").hidden) hideThanks();
     else if (!$("panel").hidden) closeChat();
   });
