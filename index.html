@@ -179,6 +179,13 @@
     padding: 10px 12px;
   }
   .ask textarea:focus { outline: none; border-color: var(--accent); }
+  .ask input[type=email] { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; padding: 10px 12px; }
+  .ask input[type=email]:focus { outline: none; border-color: var(--accent); }
+  .ask input.bad { border-color: #c0392b; }
+  .hr-q { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .hr-q p { margin: 0 0 6px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .hr-q small { color: var(--muted); display: block; }
+  .hr-q .qm { direction: ltr; text-align: start; font-weight: 700; color: var(--accent); }
   .ask .send {
     align-self: flex-start;
     border: 0;
@@ -357,6 +364,10 @@
   .hr-ck.on { background: #1a8f4f; border-color: #1a8f4f; }
   .hr-tbl tr.leaving { opacity: 0; transition: opacity .35s; }
   .hr-restore { margin: 10px 0 0; }
+  .hr-card { position: relative; padding-left: 52px !important; }
+  .hr-card .tag { font-size: 11px; border-radius: 999px; padding: 1px 8px; background: var(--accent-soft); color: var(--accent); margin-inline-start: 6px; white-space: nowrap; }
+  .hr-ck-card { position: absolute; left: 12px; top: 12px; }
+  .hr-card.leaving { opacity: 0; transition: opacity .35s; }
   .forms-heb { margin: 6px 0 12px; font-weight: 700; color: var(--accent); font-size: 14px; }
   .hr-restore-btn { font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--accent); cursor: pointer; }
   .hr-tbl .mail { display: block; font-size: 12px; color: var(--muted); direction: ltr; text-align: start; }
@@ -843,6 +854,10 @@
     <p class="hr-restore"><button type="button" class="hr-restore-btn" id="hrRestore" data-i18n="hrRestore" hidden></button></p>
     <ol class="hr-legend" id="hrLegend"></ol>
   </section>
+  <section class="hr-sec" aria-labelledby="hrQTitle">
+    <h2 id="hrQTitle" data-i18n="hrQTitle"></h2>
+    <div id="hrQuestions"></div>
+  </section>
   <section class="hr-sec" aria-labelledby="hrFormsTitle">
     <h2 id="hrFormsTitle" data-i18n="hrFormsTitle"></h2>
     <div id="hrForms"></div>
@@ -908,8 +923,10 @@
   <section class="ask">
     <h2 data-i18n="askTitle"></h2>
     <p data-i18n="askP"></p>
-    <form id="askForm">
+    <form id="askForm" novalidate>
       <textarea id="askText" data-i18n-aria="askLabel" data-i18n-ph="askPh"></textarea>
+      <input id="askMail" type="email" inputmode="email" autocomplete="email" dir="ltr" data-i18n-aria="askMail" data-i18n-ph="askMail">
+      <p class="fmsg err" id="askMsg" aria-live="polite" hidden></p>
       <button class="send" type="submit" data-i18n="askBtn"></button>
     </form>
   </section>
@@ -1041,6 +1058,8 @@
         catLabel: `נושא: {cat}`, empty: `אין עדיין שאלות בנושא הזה.`,
         askTitle: `לא מצאתם תשובה?`, askP: `כתבו את השאלה ונעביר אותה למשאבי אנוש.`,
         askLabel: `השאלה שלכם`, askPh: `מה חסר לכם כאן?`, askBtn: `שמירת השאלה`,
+        askMail: `המייל שלכם לקבלת תשובה`, askMailBad: `כתובת המייל אינה תקינה. יש להזין מייל כדי שנוכל להשיב.`, askNeedMail: `כדי להעביר את השאלה יש להזין מייל לקבלת תשובה. השאלה הועתקה לתיבה למטה.`, hrQTitle: `שאלות מעובדים`, hrNoQ: `עדיין לא הועברו שאלות מהדפדפן הזה.`, hrQMail: `מייל לתשובה`,
+        hrNoItems: `אין פריטים ברשימה.`,
         contactsTitle: `יש בעיה או שאלה? אנחנו כאן`,
         contactsSub: `פרטי הקשר כאן הם דוגמה. יש להחליף אותם בפרטים האמיתיים של הארגון.`,
         lblPhone: `טלפון`, lblMail: `מייל`, lblLoc: `מיקום`, lblHours: `שעות`,
@@ -1265,6 +1284,8 @@
         catLabel: `الموضوع: {cat}`, empty: `لا توجد أسئلة في هذا الموضوع بعد.`,
         askTitle: `لم تجدوا إجابة؟`, askP: `اكتبوا سؤالكم وسنحوّله إلى قسم الموارد البشرية.`,
         askLabel: `سؤالكم`, askPh: `ما الذي ينقصكم هنا؟`, askBtn: `حفظ السؤال`,
+        askMail: `بريدكم الإلكتروني لاستلام الرد`, askMailBad: `عنوان البريد الإلكتروني غير صحيح. أدخلوا بريدًا إلكترونيًا لنتمكن من الرد.`, askNeedMail: `لتحويل السؤال يجب إدخال بريد إلكتروني لاستلام الرد. تم نسخ السؤال إلى الحقل في الأسفل.`, hrQTitle: `أسئلة من الموظفين`, hrNoQ: `لم يتم تحويل أي أسئلة من هذا المتصفح بعد.`, hrQMail: `البريد للرد`,
+        hrNoItems: `لا توجد عناصر في القائمة.`,
         contactsTitle: `هل لديكم مشكلة أو سؤال؟ نحن هنا`,
         contactsSub: `بيانات الاتصال هنا مثال فقط. يجب استبدالها ببيانات المؤسسة الفعلية.`,
         lblPhone: `الهاتف`, lblMail: `البريد`, lblLoc: `الموقع`, lblHours: `الساعات`,
@@ -1439,6 +1460,8 @@
         catLabel: `Topic: {cat}`, empty: `There are no questions in this topic yet.`,
         askTitle: `Didn't find an answer?`, askP: `Write your question and we will pass it on to Human Resources.`,
         askLabel: `Your question`, askPh: `What is missing here?`, askBtn: `Save question`,
+        askMail: `Your email, so we can reply`, askMailBad: `The email address is not valid. Please enter an email so we can reply.`, askNeedMail: `To pass the question on, please enter an email for the reply. The question was copied to the box below.`, hrQTitle: `Questions from employees`, hrNoQ: `No questions have been passed on from this browser yet.`, hrQMail: `Email for reply`,
+        hrNoItems: `No items in the list.`,
         contactsTitle: `Have a problem or a question? We are here`,
         contactsSub: `The contact details here are examples. Replace them with the organization's real details.`,
         lblPhone: `Phone`, lblMail: `Email`, lblLoc: `Location`, lblHours: `Hours`,
@@ -1613,6 +1636,8 @@
         catLabel: `Тема: {cat}`, empty: `В этой теме пока нет вопросов.`,
         askTitle: `Не нашли ответ?`, askP: `Напишите свой вопрос, и мы передадим его в отдел кадров.`,
         askLabel: `Ваш вопрос`, askPh: `Чего здесь не хватает?`, askBtn: `Отправить вопрос`,
+        askMail: `Ваш адрес эл. почты для ответа`, askMailBad: `Адрес эл. почты указан неверно. Укажите адрес, чтобы мы могли ответить.`, askNeedMail: `Чтобы передать вопрос, укажите адрес эл. почты для ответа. Вопрос скопирован в поле ниже.`, hrQTitle: `Вопросы от сотрудников`, hrNoQ: `Из этого браузера ещё не передано ни одного вопроса.`, hrQMail: `Почта для ответа`,
+        hrNoItems: `В списке нет элементов.`,
         contactsTitle: `Проблема или вопрос? Мы рядом`,
         contactsSub: `Контактные данные здесь приведены для примера. Их нужно заменить настоящими данными организации.`,
         lblPhone: `Телефон`, lblMail: `Почта`, lblLoc: `Место`, lblHours: `Часы`,
@@ -1787,6 +1812,8 @@
         catLabel: `Sujet : {cat}`, empty: `Il n'y a pas encore de questions sur ce sujet.`,
         askTitle: `Vous n'avez pas trouvé de réponse ?`, askP: `Écrivez votre question et nous la transmettrons aux Ressources humaines.`,
         askLabel: `Votre question`, askPh: `Que manque-t-il ici ?`, askBtn: `Enregistrer la question`,
+        askMail: `Votre e-mail pour recevoir la réponse`, askMailBad: `L'adresse e-mail n'est pas valide. Saisissez un e-mail pour que nous puissions répondre.`, askNeedMail: `Pour transmettre la question, saisissez un e-mail pour la réponse. La question a été copiée dans la zone ci-dessous.`, hrQTitle: `Questions des employés`, hrNoQ: `Aucune question n'a encore été transmise depuis ce navigateur.`, hrQMail: `E-mail pour la réponse`,
+        hrNoItems: `Aucun élément dans la liste.`,
         contactsTitle: `Un problème ou une question ? Nous sommes là`,
         contactsSub: `Les coordonnées ci-dessous sont des exemples. Remplacez-les par les coordonnées réelles de l'organisation.`,
         lblPhone: `Téléphone`, lblMail: `E-mail`, lblLoc: `Lieu`, lblHours: `Horaires`,
@@ -2040,11 +2067,21 @@
     try { localStorage.setItem("onboarding-sent", JSON.stringify(arr)); } catch (e) {}
   }
   var sent = loadSent();
-  function keepQuestion(text) {
+  var MAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function loadQuestions() {
+    try { var v = JSON.parse(localStorage.getItem("onboarding-questions") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function keepQuestion(text, mail) {
     sent.unshift(text);
     saveSent(sent);
+    var qs = loadQuestions(); qs.unshift({ time: new Date().toISOString(), text: text, mail: mail });
+    try { localStorage.setItem("onboarding-questions", JSON.stringify(qs.slice(0, 200))); } catch (e) {}
+    if (HR_ENDPOINT) {
+      try { fetch(HR_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ form: "question", title: "question", data: { question: text, mail: mail }, text: text + "\r\n" + mail }) }); } catch (e) {}
+    }
     showThanks();
   }
+  function askMailValue() { return ($("askMail").value || "").trim(); }
 
   /* ---------- הצ'אט עם דובי ---------- */
   var log = $("log");
@@ -2110,7 +2147,17 @@
           label: t("passOn"),
           once: true,
           run: function () {
-            keepQuestion(text);
+            var m = askMailValue() || loadMe().mail || "";
+            if (!MAIL_RE.test(m)) {
+              $("askText").value = text;
+              $("askMail").classList.add("bad");
+              var ms = $("askMsg"); ms.textContent = t("askNeedMail"); ms.hidden = false;
+              addMsg("bot", t("askNeedMail"));
+              $("askForm").scrollIntoView({ behavior: "smooth", block: "center" });
+              $("askMail").focus();
+              return;
+            }
+            keepQuestion(text, m);
             addMsg("bot", t("thanksAsked"));
           }
         }]);
@@ -2317,6 +2364,16 @@
     { name: "אורי שמעוני", mail: "uri.shimoni@example.com", done: [], f101: false, bank: false },
     { name: "נועה פרידמן", mail: "noa.friedman@example.com", done: [2, 5, 6], f101: false, bank: true }
   ];
+  var SAMPLE_Q = [
+    { key: "1", text: "האם אפשר לעבוד מהבית ביום אחד בשבוע כבר בחודש הראשון?", mail: "dana.levi@example.com", time: "2026-12-21T08:15:00" },
+    { key: "2", text: "מתי מקבלים את תלוש המשכורת הראשון, ואיפה רואים אותו?", mail: "yossi.cohen@example.com", time: "2026-12-21T10:40:00" },
+    { key: "3", text: "יש חניה לעובדים? ואם כן, איך נרשמים אליה?", mail: "michal.abraham@example.com", time: "2026-12-21T13:05:00" }
+  ];
+  var SAMPLE_F = [
+    { key: "1", fid: "f101", who: "דנה לוי", time: "2026-12-20T09:20:00", data: { name: "דנה לוי", id: "111111118", birth: "1994-03-12", addr: "הרצל 10, תל אביב", phone: "050-0000001", marital: "רווק/ה", kids: "0", start: "2026-12-28", other: "לא", note: "" } },
+    { key: "2", fid: "fbank", who: "יוסי כהן", time: "2026-12-20T11:45:00", data: { name: "יוסי כהן", id: "222222226", bank: "בנק לדוגמה", bankno: "00", branch: "000", acc: "000000" } },
+    { key: "3", fid: "f101", who: "נועה פרידמן", time: "2026-12-21T09:10:00", data: { name: "נועה פרידמן", id: "333333334", birth: "1989-07-30", addr: "הגפן 5, חיפה", phone: "050-0000002", marital: "נשוי/אה", kids: "2", start: "2026-12-29", other: "כן", note: "הכנסה נוספת משכירות" } }
+  ];
   function loadDemoForms() {
     try { var v = JSON.parse(localStorage.getItem("onboarding-demo-forms") || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
   }
@@ -2331,6 +2388,7 @@
   function saveApproved(a) { try { localStorage.setItem("onboarding-hr-approved", JSON.stringify(a)); } catch (e) {} }
   function hrCell(tr, text, cls) { var td = document.createElement("td"); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; }
   function renderHr() {
+    SAMPLE_F.forEach(function (x) { if (!x.f) x.f = FORMS.filter(function (f) { return f.id === x.fid; })[0]; });
     $("hrOrg").textContent = ORG;
     var me = { name: ($("meName").value || "").trim() || loadMe().name, mail: ($("meMail").value || "").trim() || loadMe().mail }, mine = loadTasks().filter(function (x) { return x >= 1 && x <= TASK_COUNT; });
     var forms = loadDemoForms();
@@ -2393,20 +2451,48 @@
     tb.appendChild(tbody);
     var lg = $("hrLegend"); lg.textContent = "";
     for (var q = 1; q <= TASK_COUNT; q++) { var li = document.createElement("li"); li.textContent = t("task" + q); lg.appendChild(li); }
+    var approvedNow = loadApproved();
+    function approveBtn(key, card) {
+      var cb = document.createElement("button"); cb.type = "button"; cb.className = "hr-ck hr-ck-card"; cb.title = t("hrApprove"); cb.setAttribute("aria-label", t("hrApprove"));
+      cb.addEventListener("click", function () {
+        if (cb.classList.contains("on")) return;
+        cb.classList.add("on"); cb.textContent = "✓";
+        setTimeout(function () { card.classList.add("leaving"); }, 450);
+        setTimeout(function () { var a2 = loadApproved(); if (a2.indexOf(key) === -1) a2.push(key); saveApproved(a2); renderHr(); }, 800);
+      });
+      card.appendChild(cb);
+    }
+    var qb = $("hrQuestions"); qb.textContent = "";
+    var allQ = SAMPLE_Q.map(function (q) { return { key: "q:" + q.key, text: q.text, mail: q.mail, time: q.time, tag: t("hrSampleTag") }; })
+      .concat(loadQuestions().map(function (q) { return { key: "q:" + q.time, text: q.text, mail: q.mail, time: q.time, tag: t("hrYouTag") }; }))
+      .filter(function (q) { return approvedNow.indexOf(q.key) === -1; });
+    allQ.sort(function (x, y) { return new Date(y.time) - new Date(x.time); });
+    if (!allQ.length) { var q0 = document.createElement("p"); q0.className = "hr-empty"; q0.textContent = t("hrNoItems"); qb.appendChild(q0); }
+    allQ.forEach(function (q) {
+      var qd = document.createElement("div"); qd.className = "hr-q hr-card";
+      var qp = document.createElement("p"); qp.textContent = q.text; qd.appendChild(qp);
+      var qm = document.createElement("small"); qm.className = "qm"; qm.textContent = q.mail; qd.appendChild(qm);
+      var qt = document.createElement("small"); qt.textContent = t("hrQMail") + " · " + new Date(q.time).toLocaleString(LOCALES[lang]);
+      var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = q.tag; qt.appendChild(tg); qd.appendChild(qt);
+      approveBtn(q.key, qd); qb.appendChild(qd);
+    });
     var fb = $("hrForms"); fb.textContent = "";
-    var any = false;
-    FORMS.forEach(function (f) {
-      var rec = forms[f.id]; if (!rec) return; any = true;
-      var box = document.createElement("div"); box.className = "hr-form";
-      var h = document.createElement("b"); h.textContent = t(f.title) + " · " + new Date(rec.time).toLocaleString(LOCALES[lang]); box.appendChild(h);
+    var items = SAMPLE_F.map(function (x) { return { key: "f:" + x.key, f: x.f, time: x.time, data: x.data, who: x.who, tag: t("hrSampleTag") }; });
+    FORMS.forEach(function (f) { var rec = forms[f.id]; if (rec) items.push({ key: "f:" + f.id + ":" + rec.time, f: f, time: rec.time, data: rec.data, who: "", tag: t("hrYouTag") }); });
+    items = items.filter(function (x) { return approvedNow.indexOf(x.key) === -1; });
+    items.sort(function (x, y) { return new Date(y.time) - new Date(x.time); });
+    items.forEach(function (it) {
+      var box = document.createElement("div"); box.className = "hr-form hr-card";
+      var h = document.createElement("b"); h.textContent = (it.who ? it.who + " · " : "") + t(it.f.title) + " · " + new Date(it.time).toLocaleString(LOCALES[lang]); box.appendChild(h);
+      var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = it.tag; box.appendChild(tg);
       var dl = document.createElement("dl");
-      f.fields.forEach(function (fd) {
-        var dt = document.createElement("dt"); dt.textContent = t(fd[1]); var dd = document.createElement("dd"); dd.textContent = rec.data[fd[0]] || "—";
+      it.f.fields.forEach(function (fd) {
+        var dt = document.createElement("dt"); dt.textContent = t(fd[1]); var dd = document.createElement("dd"); dd.textContent = it.data[fd[0]] || "—";
         dl.appendChild(dt); dl.appendChild(dd);
       });
-      box.appendChild(dl); fb.appendChild(box);
+      box.appendChild(dl); approveBtn(it.key, box); fb.appendChild(box);
     });
-    if (!any) { var p0 = document.createElement("p"); p0.className = "hr-empty"; p0.textContent = t("hrNoForms"); fb.appendChild(p0); }
+    if (!items.length) { var p0 = document.createElement("p"); p0.className = "hr-empty"; p0.textContent = t("hrNoItems"); fb.appendChild(p0); }
   }
   function showHr() {
     renderHr();
@@ -2415,6 +2501,8 @@
   }
   function leaveHr() { $("hrApp").hidden = true; $("login").hidden = false; $("hrBox").hidden = true; }
   $("hrLogout").addEventListener("click", leaveHr);
+  try { if (!$("askMail").value) $("askMail").value = loadMe().mail || ""; } catch (e) {}
+  $("askMail").addEventListener("input", function () { this.classList.remove("bad"); $("askMsg").hidden = true; });
   $("hrRestore").addEventListener("click", function () { saveApproved([]); renderHr(); });
 
   /* ---------- חלונות קופצים ---------- */
@@ -2645,7 +2733,10 @@
     e.preventDefault();
     var v = $("askText").value.trim();
     if (!v) return;
-    keepQuestion(v);
+    var m = askMailValue(), ms = $("askMsg");
+    if (!MAIL_RE.test(m)) { $("askMail").classList.add("bad"); ms.textContent = t("askMailBad"); ms.hidden = false; $("askMail").focus(); return; }
+    $("askMail").classList.remove("bad"); ms.hidden = true;
+    keepQuestion(v, m);
     $("askText").value = "";
   });
   function openDrawer() {
